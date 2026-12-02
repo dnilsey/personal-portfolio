@@ -6,6 +6,7 @@ import { AuthModule } from './auth/auth.module';
 import { ImagesModule } from './images/images.module';
 import { SocialModule } from './socials/social.module';
 import { StatsModule } from './stats/stats.module';
+import { ExperiencesModule } from './experiences/experiences.module';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { StatsModule } from './stats/stats.module';
     ImagesModule,
     SocialModule,
     StatsModule,
+    ExperiencesModule,
   ],
   controllers: [],
   providers: [],
