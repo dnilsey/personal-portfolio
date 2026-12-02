@@ -1,14 +1,14 @@
 import Experience from "@/components/experience";
-import { PLACEHOLDER_EXPERIENCE } from "@/components/experience/data";
+import { getExperiences } from "@/service/experiences";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Nilsey Diaz | Experience Page",
+  title: "Experience | Nilsey Diaz",
   description:
-    "Experience page showcasing projects, skills, and experience in React and Next.js.",
+    "Where Nilsey Diaz has worked: front-end team lead, full stack tech lead, and application developer roles on web and mobile products.",
 };
 
-export default function Page() {
-  // TODO: replace with entries fetched from the API.
-  return <Experience items={PLACEHOLDER_EXPERIENCE} />;
+export default async function Page() {
+  const experiences = await getExperiences();
+  return <Experience items={experiences} />;
 }
