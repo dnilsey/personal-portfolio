@@ -69,9 +69,9 @@ const BUILT_WITH = [
   {
     title: "Typed, connected data",
     description:
-      "Skills and projects are typed data. The \"Used in\" list is derived from the projects page, so the two never drift apart.",
+      "Skills and projects come from the API with types shared by both apps. The \"Used in\" list is derived from the projects, so the two never drift apart.",
     tryIt: "Open React and check the projects listed under Used in.",
-    file: "components/skills/data.ts",
+    file: "components/skills/groupSkills.ts",
   },
   {
     title: "Responsive by default",
@@ -117,7 +117,7 @@ const Skills = ({
           </section>
         )}
 
-        <LiveDemos />
+        <LiveDemos areas={areas} />
 
         {/* How I work */}
         <section className="mt-16 md:mt-24">
