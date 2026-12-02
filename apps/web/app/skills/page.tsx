@@ -9,6 +9,6 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  // TODO: replace with projects fetched from the CMS.
+  // TODO: replace with projects fetched from the API.
   return <Skills projects={PLACEHOLDER_PROJECTS} />;
 }

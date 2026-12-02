@@ -1,5 +1,5 @@
-// Shape of a project entry. The real entries will come from the CMS;
-// map the CMS response to this type and pass it to <Projects items={...} />.
+// Shape of a project entry. The real entries will come from the API;
+// map the API response to this type and pass it to <Projects items={...} />.
 export type ProjectCategory = "Web" | "Mobile" | "Full stack" | "Personal";
 
 export type Project = {
@@ -22,7 +22,7 @@ export type Project = {
 const SUMMARY =
   "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
 
-// Placeholder content until the CMS is connected. Newest first.
+// Placeholder content until the API endpoint is connected. Newest first.
 export const PLACEHOLDER_PROJECTS: Project[] = [
   {
     id: 6,
