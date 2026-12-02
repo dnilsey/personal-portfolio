@@ -9,8 +9,14 @@ import { ProfileResponseDto } from './dto/profile-response.dto';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 import { ImagesService } from '../images/images.service';
 
-type ProfileWithPortrait = Prisma.ProfileGetPayload<{
-  include: { portrait: true };
+// Everything GET /profile returns: the portrait and the social links.
+const PROFILE_INCLUDE = {
+  portrait: true,
+  socials: { orderBy: { sortOrder: 'asc' } },
+} satisfies Prisma.ProfileInclude;
+
+type ProfileWithRelations = Prisma.ProfileGetPayload<{
+  include: typeof PROFILE_INCLUDE;
 }>;
 
 @Injectable()
@@ -23,7 +29,7 @@ export class ProfileService {
   async getProfile(): Promise<ProfileResponseDto> {
     const profile = await this.prisma.profile.findUnique({
       where: { id: 1 },
-      include: { portrait: true },
+      include: PROFILE_INCLUDE,
     });
 
     if (!profile) {
@@ -42,12 +48,12 @@ export class ProfileService {
       throw new NotFoundException('Profile has not been set up yet');
     }
 
-    let profile: ProfileWithPortrait;
+    let profile: ProfileWithRelations;
     try {
       profile = await this.prisma.profile.update({
         where: { id: 1 },
         data: dto,
-        include: { portrait: true },
+        include: PROFILE_INCLUDE,
       });
     } catch (error) {
       if (
@@ -72,7 +78,7 @@ export class ProfileService {
     return this.toResponse(profile);
   }
 
-  private toResponse(profile: ProfileWithPortrait): ProfileResponseDto {
+  private toResponse(profile: ProfileWithRelations): ProfileResponseDto {
     return {
       name: profile.name,
       greeting: profile.greeting,
@@ -85,6 +91,12 @@ export class ProfileService {
             blurDataURL: profile.portrait.blurDataUrl ?? undefined,
           }
         : null,
+      socials: profile.socials.map(({ id, platform, url, sortOrder }) => ({
+        id,
+        platform,
+        url,
+        sortOrder,
+      })),
     };
   }
 }

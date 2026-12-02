@@ -1,5 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import type { ImageResponse, ProfileResponse } from '@portfolio/types';
+import { SocialResponseDto } from '../../socials/dto/social-response.dto';
 
 export class ImageDto implements ImageResponse {
   @ApiProperty({
@@ -31,4 +32,7 @@ export class ProfileResponseDto implements ProfileResponse {
 
   @ApiProperty({ type: ImageDto, nullable: true })
   portrait: ImageDto | null;
+
+  @ApiProperty({ type: [SocialResponseDto] })
+  socials: SocialResponseDto[];
 }
