@@ -1,4 +1,5 @@
 import Contact from "@/components/contact";
+import { getProfile } from "@/service/profile";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -7,6 +8,7 @@ export const metadata: Metadata = {
     "Get in touch with Nilsey Diaz about front-end and senior software engineering roles or freelance projects.",
 };
 
-export default function Page() {
-  return <Contact />;
+export default async function Page() {
+  const profile = await getProfile();
+  return <Contact profile={profile} />;
 }

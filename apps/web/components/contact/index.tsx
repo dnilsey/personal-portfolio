@@ -1,9 +1,9 @@
 import WithNavLayout from "../shared/layouts/WithNavLayout";
 import ContactDetails from "./ContactDetails";
 import ContactForm from "./ContactForm";
-import { CONTACT } from "./data";
+import type { ProfileResponse } from "@portfolio/types";
 
-const Contact = () => {
+const Contact = ({ profile }: { profile: ProfileResponse }) => {
   return (
     <WithNavLayout>
       <div className="w-full font-poppins text-foreground px-6 sm:px-12 pt-6 md:pt-24 pb-24">
@@ -18,7 +18,7 @@ const Contact = () => {
             Hiring for a front-end or senior engineering role, or have a project
             in mind? Send me a message. I usually reply within a day or two.
           </p>
-          {CONTACT.openToOpportunities && (
+          {profile.openToWork && (
             <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium">
               <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
                 <span className="absolute inline-flex h-full w-full rounded-full bg-primary opacity-60 motion-safe:animate-ping" />
@@ -32,10 +32,14 @@ const Contact = () => {
         <div className="mt-10 md:mt-12 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] gap-6 lg:gap-10 items-start">
           {/* Form first on mobile: it's the main action */}
           <div className="lg:order-2">
-            <ContactForm />
+            <ContactForm email={profile.email} />
           </div>
           <section aria-label="Contact details" className="lg:order-1">
-            <ContactDetails />
+            <ContactDetails
+              email={profile.email}
+              location={profile.location}
+              socials={profile.socials}
+            />
           </section>
         </div>
       </div>
