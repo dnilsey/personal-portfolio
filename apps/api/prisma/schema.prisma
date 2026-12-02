@@ -74,28 +74,15 @@ model SocialLink {
 
 // ---------- About page ----------
 
-// "What I do": an area of work and the skills used in it.
+// "What I do": an area of work. Each skill can be on one of them.
 model FocusArea {
-  id          Int              @id @default(autoincrement())
+  id          Int     @id @default(autoincrement())
   title       String // "Build"
   description String
-  sortOrder   Int              @default(0)
-  skills      FocusAreaSkill[]
+  sortOrder   Int     @default(0)
+  skills      Skill[]
 
   @@map("focus_areas")
-}
-
-// Links a focus area to its skills; sortOrder is the chip order in that area.
-model FocusAreaSkill {
-  focusAreaId Int
-  focusArea   FocusArea @relation(fields: [focusAreaId], references: [id], onDelete: Cascade)
-  skillId     Int
-  skill       Skill     @relation(fields: [skillId], references: [id], onDelete: Cascade)
-  sortOrder   Int       @default(0)
-
-  @@id([focusAreaId, skillId])
-  @@index([skillId])
-  @@map("focus_area_skills")
 }
 
 model Education {
@@ -208,8 +195,12 @@ model Skill {
   areaId Int
   area   SkillArea @relation(fields: [areaId], references: [id], onDelete: Cascade)
 
-  focusAreas FocusAreaSkill[]
+  // The "What I do" card this skill is on; null = not on a card.
+  focusAreaId    Int?
+  focusArea      FocusArea? @relation(fields: [focusAreaId], references: [id], onDelete: SetNull)
+  focusSortOrder Int        @default(0) // chip order on the card
 
   @@index([areaId])
+  @@index([focusAreaId])
   @@map("skills")
 }
