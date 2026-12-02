@@ -9,8 +9,9 @@ import {
   MaxLength,
   Min,
 } from 'class-validator';
+import type { UpdateProfileRequest } from '@portfolio/types';
 
-export class UpdateProfileDto {
+export class UpdateProfileDto implements UpdateProfileRequest {
   @IsOptional()
   @IsString()
   @MaxLength(100)

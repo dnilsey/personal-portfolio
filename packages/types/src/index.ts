@@ -29,3 +29,53 @@ export interface StatsResponse {
   teamLeadRoles: number | null;
   productionAppsShipped: number | null;
 }
+
+// ---------- Requests ----------
+// Bodies the API accepts. The API's DTO classes implement these and add the
+// validation rules.
+
+// POST /auth/login
+export interface LoginRequest {
+  email: string;
+  password: string;
+}
+
+export interface LoginResponse {
+  accessToken: string;
+  expiresIn: number; // seconds until the token expires
+}
+
+// POST /images (multipart: the file plus these fields)
+export interface CreateImageRequest {
+  alt: string;
+}
+
+export interface UploadedImageResponse {
+  id: number; // use as portraitId or aboutImageId in PATCH /profile
+  url: string;
+  alt: string;
+}
+
+// PATCH /profile
+export interface UpdateProfileRequest {
+  name?: string;
+  greeting?: string;
+  headline?: string;
+  bio?: string;
+  aboutParagraphs?: string[];
+  email?: string;
+  location?: string;
+  openToWork?: boolean;
+  portraitId?: number | null;
+  aboutImageId?: number | null;
+}
+
+// POST /social
+export interface CreateSocialRequest {
+  platform: SocialPlatform;
+  url: string;
+  sortOrder?: number;
+}
+
+// PATCH /social/:id
+export type UpdateSocialRequest = Partial<CreateSocialRequest>;
