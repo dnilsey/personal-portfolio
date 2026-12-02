@@ -40,4 +40,9 @@ export const FALLBACK_PROFILE: ProfileResponse = {
       sortOrder: 1,
     },
   ],
+  aboutImage: {
+    src: "/images/about-page-image.jpg",
+    alt: "About Image",
+  },
+  aboutParagraphs: [],
 };
