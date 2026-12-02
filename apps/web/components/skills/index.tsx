@@ -100,9 +100,9 @@ const Skills = ({
             What I bring to a team
           </h1>
           <p className="mt-4 max-w-prose text-base sm:text-lg leading-relaxed text-muted-foreground">
-            A front-end developer at heart, with the full-stack range and
-            leadership experience of a senior engineer. Pick a skill to see what
-            I do with it and where I&apos;ve used it.
+            A software engineer and team lead with a front-end focus and
+            full-stack range. Pick a skill to see what I do with it and where
+            I&apos;ve used it.
           </p>
         </header>
 
@@ -122,7 +122,7 @@ const Skills = ({
         {/* How I work */}
         <section className="mt-16 md:mt-24">
           <h2 className="font-zalando-sans-expanded font-bold text-2xl sm:text-3xl">
-            How I work as a senior engineer
+            How I work
           </h2>
           <ol className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
             {PRINCIPLES.map((principle, index) => (
