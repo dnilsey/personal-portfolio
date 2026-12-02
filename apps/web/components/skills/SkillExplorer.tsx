@@ -4,12 +4,12 @@ import { classNames } from "@/lib/classnames";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { Project } from "../projects/data";
+import type { ProjectResponse } from "@portfolio/types";
 import { findSkill, Skill, SKILL_AREAS } from "./data";
 import { useRovingTabs } from "./useRovingTabs";
 
 type Props = {
-  projects: Project[];
+  projects: ProjectResponse[];
   initialSkillId?: string | null;
 };
 
@@ -24,7 +24,7 @@ const SkillDetail = ({
   projects,
 }: {
   skill: Skill;
-  projects: Project[];
+  projects: ProjectResponse[];
 }) => {
   const [copied, setCopied] = useState(false);
   const usedIn = projects.filter((project) => project.tech.includes(skill.name));
@@ -253,7 +253,7 @@ export const SkillExplorer = ({ projects, initialSkillId }: Props) => {
 
 // Reads ?skill= from the URL. Rendered inside <Suspense> so the rest of the
 // page can still be statically rendered.
-export const SkillExplorerFromUrl = ({ projects }: { projects: Project[] }) => {
+export const SkillExplorerFromUrl = ({ projects }: { projects: ProjectResponse[] }) => {
   const searchParams = useSearchParams();
   return (
     <SkillExplorer

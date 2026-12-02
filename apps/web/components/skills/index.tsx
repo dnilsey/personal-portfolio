@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { Project } from "../projects/data";
+import type { ProjectResponse } from "@portfolio/types";
 import WithNavLayout from "../shared/layouts/WithNavLayout";
 import LiveDemos from "./demos";
 import { SkillExplorer, SkillExplorerFromUrl } from "./SkillExplorer";
@@ -81,7 +81,7 @@ const BUILT_WITH = [
   },
 ];
 
-const Skills = ({ projects }: { projects: Project[] }) => {
+const Skills = ({ projects }: { projects: ProjectResponse[] }) => {
   return (
     <WithNavLayout>
       <div className="w-full font-poppins text-foreground px-6 sm:px-12 pt-6 md:pt-24 pb-24">
