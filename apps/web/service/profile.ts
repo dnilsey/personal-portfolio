@@ -4,7 +4,7 @@ import { apiFetch } from "@/lib/interceptor";
 export async function getProfile(): Promise<ProfileResponse> {
   try {
     const profile = await apiFetch<ProfileResponse>("/profile", {
-      next: { revalidate: 3600, tags: ["profile"] },
+      next: { revalidate: 60, tags: ["profile"] },
     });
     // A response cached before `socials` was added won't have it.
     return { ...profile, socials: profile.socials ?? FALLBACK_PROFILE.socials };
