@@ -8,23 +8,22 @@ const FOCUS_AREAS = [
   {
     title: "Build",
     description:
-      "Web and mobile apps from architecture through deployment, with a focus on performance and responsive, cross-device UI.",
-    tools: ["Next.js", "React", "TypeScript", "React Native", "Tailwind CSS"],
+      "Web and mobile apps with a focus on performance, responsive, cross-device UI, and unit, integration, and end-to-end testing.",
+    tools: ["Next.js", "React", "TypeScript", "React Native", "Tailwind CSS", "Testing"],
   },
   {
     title: "Integrate",
     description:
-      "Secure APIs for authentication, payments, and email, working closely with backend engineers on end-to-end features.",
-    tools: ["Node.js", "REST APIs", "AWS", "MySQL", "CI/CD"],
+      "APIs for authentication, payments, and email, working closely with backend engineers on end-to-end features.",
+    tools: ["Node.js", "NestJS", "REST APIs", "AWS", "Google Cloud", "MySQL", "CI/CD"],
   },
   {
     title: "Lead",
     description:
       "Running Agile teams, planning sprints, mentoring developers through code reviews, and working directly with international clients.",
     tools: [
-      "Agile / Scrum",
-      "Code reviews",
-      "Mentoring",
+      "Agile and Scrum",
+      "Code reviews and mentoring",
       "Client communication",
     ],
   },
@@ -64,10 +63,10 @@ const About = ({
       label: "Years building software",
       value: `${stats.yearsBuildingSoftware ?? 7}+`,
     },
-    { label: "Team lead roles", value: stats.teamLeadRoles ?? 2 },
+    { label: "Leadership roles", value: stats.teamLeadRoles ?? 2 },
     {
       label: "Production apps shipped",
-      value: stats.productionAppsShipped ?? 7,
+      value: stats.productionAppsShipped ?? 8,
     },
   ];
 
@@ -84,7 +83,7 @@ const About = ({
                   src={
                     profile?.aboutImage?.src ?? "/images/about-page-image.jpg"
                   }
-                  alt={profile?.aboutImage?.alt ?? "About Image"}
+                  alt={profile?.aboutImage?.alt ?? "Illustration of a person meditating, surrounded by work icons"}
                   placeholder={
                     profile?.aboutImage?.blurDataURL ? "blur" : "empty"
                   }
