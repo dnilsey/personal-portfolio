@@ -1,5 +1,4 @@
-// Shape of a project entry. The real entries will come from the API;
-// map the API response to this type and pass it to <Projects items={...} />.
+// Placeholder projects for the skills page, until it reads them from the API.
 export type ProjectCategory = "Web" | "Mobile" | "Full stack" | "Personal";
 
 export type Project = {
@@ -83,12 +82,4 @@ export const PLACEHOLDER_PROJECTS: Project[] = [
     tech: ["Next.js", "Tailwind CSS"],
     liveUrl: "https://example.com",
   },
-];
-
-export const ALL = "All";
-export const CATEGORIES: ProjectCategory[] = [
-  "Web",
-  "Mobile",
-  "Full stack",
-  "Personal",
 ];
