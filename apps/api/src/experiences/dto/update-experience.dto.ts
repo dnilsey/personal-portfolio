@@ -3,5 +3,6 @@ import type { UpdateExperienceRequest } from '@portfolio/types';
 import { CreateExperienceDto } from './create-experience.dto';
 
 export class UpdateExperienceDto
-  extends PartialType(CreateExperienceDto)
+  // Validate null like any other value, so required fields can't be set to null.
+  extends PartialType(CreateExperienceDto, { skipNullProperties: false })
   implements UpdateExperienceRequest {}

@@ -1,8 +1,13 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { ExperienceResponseDto } from './dto/experience-response.dto';
 import { CreateExperienceDto } from './dto/create-experience.dto';
 import { Experience } from '../generated/prisma/client';
+import { UpdateExperienceDto } from './dto/update-experience.dto';
 
 @Injectable()
 export class ExperiencesService {
@@ -27,6 +32,35 @@ export class ExperiencesService {
     assertDateOrder(startDate, endDate);
 
     const experience = await this.prisma.experience.create({
+      data: { ...dto, startDate, endDate },
+    });
+    return toExperienceResponse(experience);
+  }
+
+  async updateExperience(
+    id: number,
+    dto: UpdateExperienceDto,
+  ): Promise<ExperienceResponseDto> {
+    const existing = await this.prisma.experience.findUnique({ where: { id } });
+    if (!existing) {
+      throw new NotFoundException('Experience not found');
+    }
+
+    // Sent values win; anything not sent keeps its stored value.
+    const startDate =
+      dto.startDate !== undefined
+        ? new Date(dto.startDate)
+        : existing.startDate;
+    const endDate =
+      dto.endDate === undefined
+        ? existing.endDate // not sent: keep
+        : dto.endDate === null
+          ? null // null: current role
+          : new Date(dto.endDate);
+    assertDateOrder(startDate, endDate);
+
+    const experience = await this.prisma.experience.update({
+      where: { id },
       data: { ...dto, startDate, endDate },
     });
     return toExperienceResponse(experience);
