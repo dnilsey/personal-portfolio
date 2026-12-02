@@ -6,9 +6,9 @@ import { getSkills } from "@/service/skills";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Nilsey Diaz | Skills Page",
+  title: "Skills | Nilsey Diaz",
   description:
-    "Front-end and senior software engineering skills: React, Next.js, TypeScript, React Native, Node.js, AWS, and team leadership.",
+    "Nilsey Diaz's skills as a software engineer and team lead: React, Next.js, TypeScript, React Native, Node.js, NestJS, AWS, Google Cloud, and team leadership.",
 };
 
 export default async function Page() {
