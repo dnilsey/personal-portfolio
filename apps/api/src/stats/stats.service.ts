@@ -14,7 +14,7 @@ export class StatsService {
           _min: { startDate: true },
         }),
         this.prisma.experience.count({
-          where: { title: { contains: 'lead', mode: 'insensitive' } },
+          where: { isLeadership: true },
         }),
         this.prisma.project.count(),
         this.prisma.project.count({
