@@ -1,49 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import WithNavLayout from "../shared/layouts/WithNavLayout";
-import { ProfileResponse, StatsResponse } from "@portfolio/types";
+import type {
+  FocusAreaResponse,
+  ProfileResponse,
+  StatsResponse,
+} from "@portfolio/types";
 
-// Hardcoded until the focus areas, education and languages endpoints exist.
-const FOCUS_AREAS = [
-  {
-    title: "Build",
-    description:
-      "Web and mobile apps with a focus on performance, responsive, cross-device UI, and unit, integration, and end-to-end testing.",
-    tools: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "React Native",
-      "Tailwind CSS",
-      "Testing",
-    ],
-  },
-  {
-    title: "Integrate",
-    description:
-      "APIs for authentication, payments, and email, working closely with backend engineers on end-to-end features.",
-    tools: [
-      "Node.js",
-      "NestJS",
-      "REST APIs",
-      "AWS",
-      "Google Cloud",
-      "MySQL",
-      "CI/CD",
-    ],
-  },
-  {
-    title: "Lead",
-    description:
-      "Running Agile teams, planning sprints, mentoring developers through code reviews, and working directly with international clients.",
-    tools: [
-      "Agile and Scrum",
-      "Code reviews and mentoring",
-      "Client communication",
-    ],
-  },
-];
-
+// Hardcoded until the education and languages endpoints exist.
 const DETAILS = [
   {
     label: "Education",
@@ -64,9 +28,11 @@ const DETAILS = [
 
 const About = ({
   profile,
+  focusAreas,
   stats,
 }: {
   profile: ProfileResponse;
+  focusAreas: FocusAreaResponse[];
   stats: StatsResponse;
 }) => {
   // The first paragraph is the lead; the rest are shown in a muted color.
@@ -153,9 +119,9 @@ const About = ({
             What I do
           </h2>
           <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-            {FOCUS_AREAS.map((area, index) => (
+            {focusAreas.map((area, index) => (
               <div
-                key={area.title}
+                key={area.id}
                 className="flex flex-col rounded-2xl border border-border bg-surface p-6 transition-colors duration-200 hover:border-primary"
               >
                 <div className="text-sm font-medium text-primary">
@@ -166,12 +132,12 @@ const About = ({
                   {area.description}
                 </p>
                 <ul className="mt-6 flex flex-wrap gap-2">
-                  {area.tools.map((tool) => (
+                  {area.skills.map((skill) => (
                     <li
-                      key={tool}
+                      key={skill.slug}
                       className="rounded-full bg-surface-muted px-3 py-1 text-xs sm:text-sm text-foreground"
                     >
-                      {tool}
+                      {skill.name}
                     </li>
                   ))}
                 </ul>

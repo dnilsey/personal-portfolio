@@ -1,4 +1,5 @@
 import About from "@/components/about";
+import { getFocusAreas } from "@/service/focus-areas";
 import { getProfile } from "@/service/profile";
 import { getStats } from "@/service/stats";
 import { Metadata } from "next";
@@ -15,16 +16,16 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Page() {
   const [
     profile,
-    // focusAreas,
+    focusAreas,
     // education,
     // languages,
     stats,
   ] = await Promise.all([
     getProfile(),
-    // getFocusAreas(),
+    getFocusAreas(),
     // getEducation(),
     // getLanguages(),
     getStats(),
   ]);
-  return <About profile={profile} stats={stats} />;
+  return <About profile={profile} focusAreas={focusAreas} stats={stats} />;
 }
