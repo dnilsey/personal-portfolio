@@ -33,6 +33,9 @@ export class ProfileResponseDto implements ProfileResponse {
   @ApiProperty()
   aboutParagraphs: string[];
 
+  @ApiProperty({ example: 'Makati, Metro Manila, Philippines' })
+  location: string;
+
   @ApiProperty({ type: ImageDto, nullable: true })
   portrait: ImageDto | null;
 
