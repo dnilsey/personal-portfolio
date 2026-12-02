@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { classNames } from "@/lib/classnames";
-import { Project } from "./data";
+import type { ProjectResponse } from "@portfolio/types";
 import { getInitials } from "@/utils/getInitials";
 
 export const ProjectThumbnail = ({
@@ -8,7 +8,7 @@ export const ProjectThumbnail = ({
   sizes,
   className,
 }: {
-  project: Project;
+  project: ProjectResponse;
   sizes: string;
   className?: string;
 }) => (
@@ -20,8 +20,10 @@ export const ProjectThumbnail = ({
   >
     {project.image ? (
       <Image
-        src={project.image}
-        alt={`Screenshot of ${project.title}`}
+        src={project.image.src}
+        alt={project.image.alt}
+        placeholder={project.image.blurDataURL ? "blur" : "empty"}
+        blurDataURL={project.image.blurDataURL}
         fill
         sizes={sizes}
         className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"

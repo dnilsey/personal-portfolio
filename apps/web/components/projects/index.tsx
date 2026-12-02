@@ -4,22 +4,27 @@ import { classNames } from "@/lib/classnames";
 import Link from "next/link";
 import { useState } from "react";
 import WithNavLayout from "../shared/layouts/WithNavLayout";
-import { Project, ALL, CATEGORIES } from "./data";
+import type { ProjectCategory, ProjectResponse } from "@portfolio/types";
+import { CATEGORIES, CATEGORY_LABELS } from "./categories";
 import { ProjectCard } from "./ProjectCard";
 import { FeaturedProject } from "./FeaturedProject";
 
-const Projects = ({ items }: { items: Project[] }) => {
-  const [selectedCategory, setSelectedCategory] = useState<string>(ALL);
-  const categories = [
+const ALL = "All";
+
+const Projects = ({ items }: { items: ProjectResponse[] }) => {
+  const [selectedCategory, setSelectedCategory] = useState<
+    ProjectCategory | typeof ALL
+  >(ALL);
+  const categories: (ProjectCategory | typeof ALL)[] = [
     ALL,
     ...CATEGORIES.filter((category) =>
-      items.some((item) => item.category === category),
+      items.some((item) => item.categories.includes(category)),
     ),
   ];
   const visibleItems =
     selectedCategory === ALL
       ? items
-      : items.filter((item) => item.category === selectedCategory);
+      : items.filter((item) => item.categories.includes(selectedCategory));
   const featured = visibleItems.find((item) => item.featured);
   const rest = visibleItems.filter((item) => item !== featured);
 
@@ -56,7 +61,7 @@ const Projects = ({ items }: { items: Project[] }) => {
                 "shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors duration-200 cursor-pointer",
               )}
             >
-              {category}
+              {category === ALL ? ALL : CATEGORY_LABELS[category]}
             </button>
           ))}
         </div>
