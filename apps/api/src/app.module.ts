@@ -7,6 +7,7 @@ import { ImagesModule } from './images/images.module';
 import { SocialModule } from './socials/social.module';
 import { StatsModule } from './stats/stats.module';
 import { ExperiencesModule } from './experiences/experiences.module';
+import { FocusAreaModule } from './focus-area/focus-area.module';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { ExperiencesModule } from './experiences/experiences.module';
     SocialModule,
     StatsModule,
     ExperiencesModule,
+    FocusAreaModule,
   ],
   controllers: [],
   providers: [],
