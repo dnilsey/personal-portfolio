@@ -128,20 +128,20 @@ model Image {
 // ---------- Projects ----------
 
 model Project {
-  id        Int             @id @default(autoincrement())
-  slug      String          @unique
-  title     String
-  summary   String
-  category  ProjectCategory
-  year      Int
-  role      String
-  tech      String[]
-  liveUrl   String?
-  featured  Boolean         @default(false)
-  published Boolean         @default(true)
-  sortOrder Int             @default(0)
-  createdAt DateTime        @default(now())
-  updatedAt DateTime        @updatedAt
+  id         Int               @id @default(autoincrement())
+  slug       String            @unique
+  title      String
+  summary    String
+  categories ProjectCategory[]
+  year       Int
+  role       String
+  tech       String[]
+  liveUrl    String?
+  featured   Boolean           @default(false)
+  published  Boolean           @default(true)
+  sortOrder  Int               @default(0)
+  createdAt  DateTime          @default(now())
+  updatedAt  DateTime          @updatedAt
 
   imageId Int?
   image   Image? @relation(fields: [imageId], references: [id], onDelete: SetNull)

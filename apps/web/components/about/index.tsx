@@ -9,13 +9,28 @@ const FOCUS_AREAS = [
     title: "Build",
     description:
       "Web and mobile apps with a focus on performance, responsive, cross-device UI, and unit, integration, and end-to-end testing.",
-    tools: ["Next.js", "React", "TypeScript", "React Native", "Tailwind CSS", "Testing"],
+    tools: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "React Native",
+      "Tailwind CSS",
+      "Testing",
+    ],
   },
   {
     title: "Integrate",
     description:
       "APIs for authentication, payments, and email, working closely with backend engineers on end-to-end features.",
-    tools: ["Node.js", "NestJS", "REST APIs", "AWS", "Google Cloud", "MySQL", "CI/CD"],
+    tools: [
+      "Node.js",
+      "NestJS",
+      "REST APIs",
+      "AWS",
+      "Google Cloud",
+      "MySQL",
+      "CI/CD",
+    ],
   },
   {
     title: "Lead",
@@ -66,7 +81,7 @@ const About = ({
     { label: "Leadership roles", value: stats.teamLeadRoles ?? 2 },
     {
       label: "Production apps shipped",
-      value: stats.productionAppsShipped ?? 8,
+      value: stats.productionAppsShipped ?? 0,
     },
   ];
 
@@ -83,7 +98,10 @@ const About = ({
                   src={
                     profile?.aboutImage?.src ?? "/images/about-page-image.jpg"
                   }
-                  alt={profile?.aboutImage?.alt ?? "Illustration of a person meditating, surrounded by work icons"}
+                  alt={
+                    profile?.aboutImage?.alt ??
+                    "Illustration of a person meditating, surrounded by work icons"
+                  }
                   placeholder={
                     profile?.aboutImage?.blurDataURL ? "blur" : "empty"
                   }
