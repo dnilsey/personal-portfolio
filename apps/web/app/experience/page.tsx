@@ -9,6 +9,6 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  // TODO: replace with entries fetched from the CMS.
+  // TODO: replace with entries fetched from the API.
   return <Experience items={PLACEHOLDER_EXPERIENCE} />;
 }

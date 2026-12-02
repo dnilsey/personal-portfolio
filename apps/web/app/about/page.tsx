@@ -9,6 +9,6 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  // TODO: replace with the image fetched from the CMS.
+  // TODO: replace with the image fetched from the API.
   return <About image={PLACEHOLDER_ABOUT_IMAGE} />;
 }

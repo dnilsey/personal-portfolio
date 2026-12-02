@@ -1,5 +1,5 @@
-// Shape of an experience entry. The real entries will come from the CMS;
-// map the CMS response to this type and pass it to <Experience items={...} />.
+// Shape of an experience entry. The real entries will come from the API;
+// map the API response to this type and pass it to <Experience items={...} />.
 export type ExperienceItem = {
   id: number;
   period: string;
@@ -10,7 +10,7 @@ export type ExperienceItem = {
 const LOREM =
   "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.";
 
-// Placeholder content until the CMS is connected. Newest first.
+// Placeholder content until the API endpoint is connected. Newest first.
 export const PLACEHOLDER_EXPERIENCE: ExperienceItem[] = [
   {
     id: 4,

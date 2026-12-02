@@ -1,8 +1,8 @@
-import type { CmsImage } from "@/lib/cms";
+import type { ImageResponse } from "@portfolio/types";
 
-// Placeholder until the CMS is connected; app/about/page.tsx passes this to
+// Placeholder until the about image comes from the API; app/about/page.tsx passes this to
 // <About image={...} />.
-export const PLACEHOLDER_ABOUT_IMAGE: CmsImage = {
+export const PLACEHOLDER_ABOUT_IMAGE: ImageResponse = {
   src: "/images/about-page-image.jpg",
   alt: "Illustration of Nilsey Diaz",
 };

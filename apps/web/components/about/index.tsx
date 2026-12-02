@@ -1,10 +1,10 @@
-import type { CmsImage } from "@/lib/cms";
+import type { ImageResponse } from "@portfolio/types";
 import Image from "next/image";
 import Link from "next/link";
 import WithNavLayout from "../shared/layouts/WithNavLayout";
 import { STATS, FOCUS_AREAS, DETAILS } from "./data";
 
-const About = ({ image }: { image: CmsImage }) => {
+const About = ({ image }: { image: ImageResponse }) => {
   return (
     <WithNavLayout>
       <div className="w-full font-poppins text-foreground px-6 sm:px-12 pt-6 md:pt-24 pb-24">
