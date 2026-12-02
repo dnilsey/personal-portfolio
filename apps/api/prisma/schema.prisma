@@ -33,6 +33,13 @@ enum SocialPlatform {
   LINKEDIN
 }
 
+enum LanguageProficiency {
+  NATIVE
+  FLUENT
+  PROFESSIONAL
+  CONVERSATIONAL
+}
+
 // ---------- Profile ----------
 // A single row (always id 1) with everything "about me".
 
@@ -53,7 +60,10 @@ model Profile {
   aboutImageId Int?
   aboutImage   Image? @relation("ProfileAboutImage", fields: [aboutImageId], references: [id], onDelete: SetNull)
 
-  socials SocialLink[]
+  socials    SocialLink[]
+  focusAreas FocusArea[]
+  education  Education[]
+  languages  Language[]
 
   @@map("profile")
 }
@@ -68,6 +78,61 @@ model SocialLink {
 
   @@unique([profileId, platform])
   @@map("social_links")
+}
+
+// ---------- About page ----------
+
+// "What I do": an area of work and the skills used in it.
+model FocusArea {
+  id          Int              @id @default(autoincrement())
+  profileId   Int              @default(1)
+  profile     Profile          @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  title       String // "Build"
+  description String
+  sortOrder   Int              @default(0)
+  skills      FocusAreaSkill[]
+
+  @@index([profileId])
+  @@map("focus_areas")
+}
+
+// Links a focus area to its skills; sortOrder is the chip order in that area.
+model FocusAreaSkill {
+  focusAreaId Int
+  focusArea   FocusArea @relation(fields: [focusAreaId], references: [id], onDelete: Cascade)
+  skillId     Int
+  skill       Skill     @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  sortOrder   Int       @default(0)
+
+  @@id([focusAreaId, skillId])
+  @@index([skillId])
+  @@map("focus_area_skills")
+}
+
+model Education {
+  id        Int     @id @default(autoincrement())
+  profileId Int     @default(1)
+  profile   Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  degree    String // "BS Computer Science"
+  school    String // "De La Salle University – Dasmariñas"
+  startYear Int?
+  endYear   Int?
+  sortOrder Int     @default(0)
+
+  @@index([profileId])
+  @@map("education")
+}
+
+model Language {
+  id          Int                 @id @default(autoincrement())
+  profileId   Int                 @default(1)
+  profile     Profile             @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  name        String // "English"
+  proficiency LanguageProficiency
+  sortOrder   Int                 @default(0)
+
+  @@unique([profileId, name])
+  @@map("languages")
 }
 
 // ---------- Images ----------
@@ -158,6 +223,8 @@ model Skill {
 
   areaId Int
   area   SkillArea @relation(fields: [areaId], references: [id], onDelete: Cascade)
+
+  focusAreas FocusAreaSkill[]
 
   @@index([areaId])
   @@map("skills")
