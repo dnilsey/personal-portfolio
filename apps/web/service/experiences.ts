@@ -19,7 +19,7 @@ export const FALLBACK_EXPERIENCES: ExperienceResponse[] = [
     company: "GSS Lab Inc.",
     description:
       "Lead development of web and mobile applications using Next.js, React, React Native, TypeScript, Redux, Zustand, and Tailwind CSS. Design and integrate APIs for authentication, payments, email services, and third-party systems, working with backend engineers on scalable end-to-end features. Improve performance through code optimization, lazy loading, and image optimization, and run cross-browser, cross-device, and responsive testing. Partner with QA to triage defects and prioritize fixes. Lead Agile ceremonies, plan and assign work, track milestones, coordinate directly with Japanese clients on requirements and UI/UX, and mentor frontend developers through code reviews and technical guidance.",
-    startDate: "2023-01-01",
+    startDate: "2023-11-01",
     endDate: null,
     isLeadership: true,
   },
@@ -30,7 +30,7 @@ export const FALLBACK_EXPERIENCES: ExperienceResponse[] = [
     description:
       "Led development as tech lead, mentoring developers and reviewing their code while maintaining version-control practices and codebase integrity. Designed and developed scalable web applications using Next.js, React, TypeScript, Chakra UI, HTML, CSS, and Node.js, on AWS services including Amplify, Aurora Serverless, S3, CloudWatch, SES, and Route 53. Performed unit, integration, and end-to-end testing and ensured cross-browser and cross-device compatibility. Monitored application performance and security vulnerabilities. Coordinated with clients to gather requirements, define project scope, and support technical discussions and demos, and facilitated daily stand-ups and sprint planning.",
     startDate: "2021-01-01",
-    endDate: "2023-01-01",
+    endDate: "2023-11-01",
     isLeadership: true,
   },
   {
@@ -39,7 +39,7 @@ export const FALLBACK_EXPERIENCES: ExperienceResponse[] = [
     company: "Telus International Philippines",
     description:
       "Modernized an existing codebase and built tools to improve service procedures using PHP, React, JavaScript, jQuery, HTML, CSS, ColdFusion, MySQL, and Google Cloud Platform. Maintained, managed, and deployed complex software systems, and investigated and resolved production issues reported by monitoring tools and customers.",
-    startDate: "2019-01-01",
+    startDate: "2019-08-01",
     endDate: "2021-01-01",
     isLeadership: false,
   },
@@ -49,8 +49,8 @@ export const FALLBACK_EXPERIENCES: ExperienceResponse[] = [
     company: "FirstTree Ventures",
     description:
       "Collaborated with the team to develop a cryptocurrency wallet using blockchain technology, Java, Maven, and Web3j.",
-    startDate: "2019-01-01",
-    endDate: "2019-12-31",
+    startDate: "2019-06-01",
+    endDate: "2019-06-30",
     isLeadership: false,
   },
 ];

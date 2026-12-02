@@ -1,8 +1,51 @@
 import Image from "next/image";
 import Link from "next/link";
 import WithNavLayout from "../shared/layouts/WithNavLayout";
-import { FOCUS_AREAS, DETAILS } from "./data";
 import { ProfileResponse, StatsResponse } from "@portfolio/types";
+
+// Hardcoded until the focus areas, education and languages endpoints exist.
+const FOCUS_AREAS = [
+  {
+    title: "Build",
+    description:
+      "Web and mobile apps with a focus on performance, responsive, cross-device UI, and unit, integration, and end-to-end testing.",
+    tools: ["Next.js", "React", "TypeScript", "React Native", "Tailwind CSS", "Testing"],
+  },
+  {
+    title: "Integrate",
+    description:
+      "APIs for authentication, payments, and email, working closely with backend engineers on end-to-end features.",
+    tools: ["Node.js", "NestJS", "REST APIs", "AWS", "Google Cloud", "MySQL", "CI/CD"],
+  },
+  {
+    title: "Lead",
+    description:
+      "Running Agile teams, planning sprints, mentoring developers through code reviews, and working directly with international clients.",
+    tools: [
+      "Agile and Scrum",
+      "Code reviews and mentoring",
+      "Client communication",
+    ],
+  },
+];
+
+const DETAILS = [
+  {
+    label: "Education",
+    value: "BS Computer Science",
+    note: "De La Salle University – Dasmariñas",
+  },
+  {
+    label: "Languages",
+    value: "English, Filipino",
+    note: "Professional · Native",
+  },
+  {
+    label: "Based in",
+    value: "Tagaytay City",
+    note: "Cavite, Philippines",
+  },
+];
 
 const About = ({
   profile,
@@ -13,6 +56,19 @@ const About = ({
 }) => {
   // The first paragraph is the lead; the rest are shown in a muted color.
   const [firstParagraph, ...otherParagraphs] = profile.aboutParagraphs ?? [];
+
+  // The number after ?? shows while the API has no data for that stat.
+  const statItems = [
+    {
+      label: "Years building software",
+      value: `${stats.yearsBuildingSoftware ?? 7}+`,
+    },
+    { label: "Leadership roles", value: stats.teamLeadRoles ?? 2 },
+    {
+      label: "Production apps shipped",
+      value: stats.productionAppsShipped ?? 8,
+    },
+  ];
 
   return (
     <WithNavLayout>
@@ -27,18 +83,13 @@ const About = ({
                   src={
                     profile?.aboutImage?.src ?? "/images/about-page-image.jpg"
                   }
-                  alt={profile?.aboutImage?.alt ?? "About Image"}
+                  alt={profile?.aboutImage?.alt ?? "Illustration of a person meditating, surrounded by work icons"}
                   placeholder={
                     profile?.aboutImage?.blurDataURL ? "blur" : "empty"
                   }
                   blurDataURL={profile?.aboutImage?.blurDataURL}
                   fill
                   priority
-                  // 1.5x the circle's width at each breakpoint (w-48, sm:w-60,
-                  // md:w-72, lg:w-80). With object-cover, a 3:2 landscape photo is
-                  // drawn 1.5x wider than the circle so its height fills it; this
-                  // keeps it sharp while still downloading far less than the full
-                  // screen width.
                   sizes="(min-width: 1024px) 480px, (min-width: 768px) 432px, (min-width: 640px) 360px, 288px"
                   className="object-cover"
                 />
@@ -66,18 +117,16 @@ const About = ({
 
         {/* Stats */}
         <section className="mt-16 md:mt-24 grid grid-cols-3 divide-x divide-border rounded-2xl border border-border bg-surface">
-          {Object.entries(stats).map(([key, value]) => {
-            return (
-              <div key={key} className="px-3 py-6 sm:py-8 text-center">
-                <div className="font-zalando-sans-expanded font-bold text-primary text-3xl sm:text-4xl">
-                  {value}
-                </div>
-                <div className="mt-2 text-xs sm:text-sm text-muted-foreground">
-                  {key}
-                </div>
+          {statItems.map(({ label, value }) => (
+            <div key={label} className="px-3 py-6 sm:py-8 text-center">
+              <div className="font-zalando-sans-expanded font-bold text-primary text-3xl sm:text-4xl">
+                {value}
               </div>
-            );
-          })}
+              <div className="mt-2 text-xs sm:text-sm text-muted-foreground">
+                {label}
+              </div>
+            </div>
+          ))}
         </section>
 
         {/* What I do */}

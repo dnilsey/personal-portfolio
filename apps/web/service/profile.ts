@@ -18,7 +18,7 @@ export const FALLBACK_PROFILE: ProfileResponse = {
   name: "Nilsey Diaz",
   greeting: "Hello, I'm",
   headline: "Software Engineer & Team Lead",
-  bio: "I'm a Software Engineer and Team Lead with 7+ years of experience building web and mobile products end to end, from React, Next.js, and React Native front ends to Node.js APIs and AWS infrastructure. I lead Agile teams, work directly with international clients, and take products from architecture through deployment.",
+  bio: "I'm a Software Engineer and Team Lead who has been building web and mobile products end to end since 2019, from React, Next.js, and React Native front ends to Node.js and NestJS APIs and AWS infrastructure. I lead Agile teams, work directly with international clients, and take products from design through deployment.",
   portrait: {
     src: "/images/landing-page-portrait.webp",
     alt: "Portrait of Nilsey Diaz",
@@ -39,10 +39,10 @@ export const FALLBACK_PROFILE: ProfileResponse = {
   ],
   aboutImage: {
     src: "/images/about-page-image.jpg",
-    alt: "About Image",
+    alt: "Illustration of a person meditating, surrounded by work icons",
   },
   aboutParagraphs: [
-    "I've spent 7+ years building web and mobile products, from the interface people use to the APIs and cloud services behind it. I currently lead a front-end team at GSS Lab, and before that I was a Full Stack Team Lead at Klaudsol.",
+    "I've been building web and mobile products since 2019, from the interface people use to the APIs and cloud services behind it. I currently lead a front-end team at GSS Lab, and before that I was a Full Stack Tech Lead at Klaudsol.",
     "I care about shipping reliable software and helping the people around me do their best work, whether that's mentoring a developer, planning a sprint, or clarifying requirements directly with a client.",
   ],
 };
