@@ -10,7 +10,6 @@ export interface ProfileResponse {
   socials: SocialResponse[];
 }
 
-// PATCH /profile
 export interface UpdateProfileRequest {
   name?: string;
   greeting?: string;
