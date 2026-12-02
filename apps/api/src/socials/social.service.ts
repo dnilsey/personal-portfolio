@@ -74,16 +74,8 @@ export class SocialService {
     }
   }
 
-  async deleteSocialsByProfile(profileId: number): Promise<void> {
-    const profile = await this.prisma.profile.findUnique({
-      where: { id: profileId },
-      select: { id: true },
-    });
-    if (!profile) {
-      throw new NotFoundException('Profile not found');
-    }
-
-    await this.prisma.socialLink.deleteMany({ where: { profileId } });
+  async deleteAllSocials(): Promise<void> {
+    await this.prisma.socialLink.deleteMany();
   }
 }
 
