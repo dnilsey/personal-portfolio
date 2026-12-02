@@ -18,7 +18,10 @@ export class StatsService {
         }),
         this.prisma.project.count(),
         this.prisma.project.count({
-          where: { published: true, category: { not: 'PERSONAL' } },
+          where: {
+            published: true,
+            NOT: { categories: { has: 'PERSONAL' } },
+          },
         }),
       ]);
 
