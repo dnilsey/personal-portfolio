@@ -17,6 +17,9 @@ const LandingPage = ({ profile }: { profile: ProfileResponse }) => {
             <h1 className="font-bold pt-2 tracking-wider font-zalando-sans-expanded text-primary text-4xl sm:text-5xl lg:text-6xl">
               {profile.name}
             </h1>
+            <p className="mt-3 text-lg sm:text-xl lg:text-2xl font-medium tracking-wide text-foreground">
+              {profile.headline}
+            </p>
             <p className="max-w-prose text-base sm:text-lg leading-relaxed tracking-wide text-foreground mt-6">
               {profile.bio}
             </p>
