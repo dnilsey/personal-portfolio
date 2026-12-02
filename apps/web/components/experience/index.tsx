@@ -3,18 +3,19 @@
 import { classNames } from "@/lib/classnames";
 import { useState } from "react";
 import WithNavLayout from "../shared/layouts/WithNavLayout";
-import { ExperienceItem } from "./data";
+import type { ExperienceResponse } from "@portfolio/types";
 import { ExperienceCard } from "./ExperienceCard";
+import { getPeriod } from "./period";
 
 const ALL = "All";
 
-const Experience = ({ items }: { items: ExperienceItem[] }) => {
+const Experience = ({ items }: { items: ExperienceResponse[] }) => {
   const [selectedPeriod, setSelectedPeriod] = useState(ALL);
-  const periods = [ALL, ...items.map((item) => item.period)];
+  const periods = [ALL, ...new Set(items.map(getPeriod))];
   const visibleItems =
     selectedPeriod === ALL
       ? items
-      : items.filter((item) => item.period === selectedPeriod);
+      : items.filter((item) => getPeriod(item) === selectedPeriod);
 
   return (
     <WithNavLayout>
@@ -56,11 +57,7 @@ const Experience = ({ items }: { items: ExperienceItem[] }) => {
           <div className="absolute left-2 sm:left-4 top-0 bottom-0 w-0.5 -translate-x-1/2 bg-border" />
           <ol className="space-y-8">
             {visibleItems.map((item) => (
-              <ExperienceCard
-                key={item.id}
-                item={item}
-                isCurrent={item.period.includes("Present")}
-              />
+              <ExperienceCard key={item.id} item={item} />
             ))}
           </ol>
         </div>
