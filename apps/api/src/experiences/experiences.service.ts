@@ -8,6 +8,17 @@ import { Experience } from '../generated/prisma/client';
 export class ExperiencesService {
   constructor(private readonly prisma: PrismaService) {}
 
+  async getExperiences(): Promise<ExperienceResponseDto[]> {
+    const experiences = await this.prisma.experience.findMany({
+      orderBy: [
+        { endDate: { sort: 'desc', nulls: 'first' } },
+        { startDate: 'desc' },
+      ],
+    });
+
+    return experiences.map(toExperienceResponse);
+  }
+
   async createExperience(
     dto: CreateExperienceDto,
   ): Promise<ExperienceResponseDto> {
