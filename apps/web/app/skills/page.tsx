@@ -1,5 +1,8 @@
 import Skills from "@/components/skills";
+import { groupSkills } from "@/components/skills/groupSkills";
 import { getProjects } from "@/service/projects";
+import { getSkillAreas } from "@/service/skill-areas";
+import { getSkills } from "@/service/skills";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -9,6 +12,10 @@ export const metadata: Metadata = {
 };
 
 export default async function Page() {
-  const projects = await getProjects();
-  return <Skills projects={projects} />;
+  const [areas, skills, projects] = await Promise.all([
+    getSkillAreas(),
+    getSkills(),
+    getProjects(),
+  ]);
+  return <Skills areas={groupSkills(areas, skills)} projects={projects} />;
 }

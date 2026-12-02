@@ -4,6 +4,7 @@ import { classNames } from "@/lib/classnames";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import ExternalLink from "../../shared/svgs/ExternalLink";
+import type { SkillGroup } from "../groupSkills";
 import { useRovingTabs } from "../useRovingTabs";
 import { DEMOS, DemoId, sourceUrl } from "./meta";
 
@@ -14,7 +15,10 @@ const DemoLoading = () => (
 );
 
 // Each demo is its own chunk, downloaded only when its tab is opened.
-const DEMO_COMPONENTS: Record<DemoId, React.ComponentType> = {
+const DEMO_COMPONENTS: Record<
+  DemoId,
+  React.ComponentType<{ areas: SkillGroup[] }>
+> = {
   theme: dynamic(() => import("./ThemeEditorDemo"), { loading: DemoLoading }),
   performance: dynamic(() => import("./VirtualListDemo"), {
     loading: DemoLoading,
@@ -25,7 +29,7 @@ const DEMO_COMPONENTS: Record<DemoId, React.ComponentType> = {
 const isDemoId = (value: string): value is DemoId =>
   DEMOS.some((demo) => demo.id === value);
 
-const LiveDemos = () => {
+const LiveDemos = ({ areas }: { areas: SkillGroup[] }) => {
   const [activeId, setActiveId] = useState<DemoId>(DEMOS[0].id);
   const sectionRef = useRef<HTMLElement>(null);
   const { getTabProps } = useRovingTabs(DEMOS.length, (index) =>
@@ -117,7 +121,7 @@ const LiveDemos = () => {
           </a>
         </div>
         <div className="p-6 sm:p-8">
-          <ActiveDemo />
+          <ActiveDemo areas={areas} />
         </div>
       </div>
     </section>

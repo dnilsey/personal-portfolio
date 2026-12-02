@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import type { ProjectResponse } from "@portfolio/types";
 import WithNavLayout from "../shared/layouts/WithNavLayout";
 import LiveDemos from "./demos";
+import type { SkillGroup } from "./groupSkills";
 import { SkillExplorer, SkillExplorerFromUrl } from "./SkillExplorer";
 
 const PRINCIPLES = [
@@ -68,9 +69,9 @@ const BUILT_WITH = [
   {
     title: "Typed, connected data",
     description:
-      "Skills and projects are typed data. The \"Used in\" list is derived from the projects page, so the two never drift apart.",
+      "Skills and projects come from the API with types shared by both apps. The \"Used in\" list is derived from the projects, so the two never drift apart.",
     tryIt: "Open React and check the projects listed under Used in.",
-    file: "components/skills/data.ts",
+    file: "components/skills/groupSkills.ts",
   },
   {
     title: "Responsive by default",
@@ -81,7 +82,13 @@ const BUILT_WITH = [
   },
 ];
 
-const Skills = ({ projects }: { projects: ProjectResponse[] }) => {
+const Skills = ({
+  areas,
+  projects,
+}: {
+  areas: SkillGroup[];
+  projects: ProjectResponse[];
+}) => {
   return (
     <WithNavLayout>
       <div className="w-full font-poppins text-foreground px-6 sm:px-12 pt-6 md:pt-24 pb-24">
@@ -100,13 +107,17 @@ const Skills = ({ projects }: { projects: ProjectResponse[] }) => {
         </header>
 
         {/* Skill explorer */}
-        <section aria-label="Skill explorer" className="mt-10">
-          <Suspense fallback={<SkillExplorer projects={projects} />}>
-            <SkillExplorerFromUrl projects={projects} />
-          </Suspense>
-        </section>
+        {areas.length > 0 && (
+          <section aria-label="Skill explorer" className="mt-10">
+            <Suspense
+              fallback={<SkillExplorer areas={areas} projects={projects} />}
+            >
+              <SkillExplorerFromUrl areas={areas} projects={projects} />
+            </Suspense>
+          </section>
+        )}
 
-        <LiveDemos />
+        <LiveDemos areas={areas} />
 
         {/* How I work */}
         <section className="mt-16 md:mt-24">
