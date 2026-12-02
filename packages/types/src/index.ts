@@ -10,4 +10,14 @@ export interface ProfileResponse {
   headline: string;
   bio: string;
   portrait: ImageResponse | null;
+  socials: SocialResponse[];
+}
+
+export type SocialPlatform = "GITHUB" | "LINKEDIN";
+
+export interface SocialResponse {
+  id: number;
+  platform: SocialPlatform;
+  url: string;
+  sortOrder: number;
 }

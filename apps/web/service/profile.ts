@@ -3,9 +3,11 @@ import { apiFetch } from "@/lib/interceptor";
 
 export async function getProfile(): Promise<ProfileResponse> {
   try {
-    return await apiFetch<ProfileResponse>("/profile", {
+    const profile = await apiFetch<ProfileResponse>("/profile", {
       next: { revalidate: 3600, tags: ["profile"] },
     });
+    // A response cached before `socials` was added won't have it.
+    return { ...profile, socials: profile.socials ?? FALLBACK_PROFILE.socials };
   } catch (error) {
     console.error("[getProfile] API failed, using fallback:", error);
     return FALLBACK_PROFILE;
@@ -21,4 +23,18 @@ export const FALLBACK_PROFILE: ProfileResponse = {
     src: "/images/landing-page-portrait.webp",
     alt: "Portrait of Nilsey Diaz",
   },
+  socials: [
+    {
+      id: 1,
+      platform: "GITHUB",
+      url: "https://github.com/dnilsey",
+      sortOrder: 0,
+    },
+    {
+      id: 2,
+      platform: "LINKEDIN",
+      url: "https://www.linkedin.com/in/nilsey-diaz-359041165",
+      sortOrder: 1,
+    },
+  ],
 };

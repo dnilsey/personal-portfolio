@@ -37,7 +37,7 @@ const LandingPage = ({ profile }: { profile: ProfileResponse }) => {
               </Link>
             </div>
 
-            <SocialLinks className="mt-8 sm:mt-10" />
+            <SocialLinks socials={profile.socials} className="mt-8 sm:mt-10" />
           </div>
 
           <div className="order-1 md:order-2 flex justify-center">
