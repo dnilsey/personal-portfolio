@@ -21,8 +21,8 @@ const DETAILS = [
   },
   {
     label: "Based in",
-    value: "Tagaytay City",
-    note: "Cavite, Philippines",
+    value: "Makati",
+    note: "Metro Manila, Philippines",
   },
 ];
 
