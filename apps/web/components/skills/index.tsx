@@ -48,7 +48,7 @@ const BUILT_WITH = [
   {
     title: "Server-first rendering",
     description:
-      "The page is a server component. Only the interactive explorer ships JavaScript, and it's wrapped in Suspense so the rest renders statically.",
+      "The page is a server component. Only the interactive parts ship JavaScript, and the explorer is wrapped in Suspense so the rest renders statically.",
     tryIt: "View the page source: the content is already in the HTML.",
     file: "components/skills/index.tsx",
   },
