@@ -1,4 +1,4 @@
-import type { ImageResponse } from "@portfolio/types";
+import type { ImageResponse, StatsResponse } from "@portfolio/types";
 
 // Placeholder until the about image comes from the API; app/about/page.tsx passes this to
 // <About image={...} />.
@@ -7,10 +7,22 @@ export const PLACEHOLDER_ABOUT_IMAGE: ImageResponse = {
   alt: "Illustration of Nilsey Diaz",
 };
 
-export const STATS = [
-  { value: "7+", label: "Years building software" },
-  { value: "2", label: "Team lead roles" },
-  { value: "7", label: "Production apps shipped" },
+// Each stat comes from the API; `fallback` is shown while the API has no data
+// for it (the experiences or projects table is still empty).
+export const STATS: {
+  key: keyof StatsResponse;
+  label: string;
+  fallback: number;
+  suffix?: string;
+}[] = [
+  {
+    key: "yearsBuildingSoftware",
+    label: "Years building software",
+    fallback: 7,
+    suffix: "+",
+  },
+  { key: "teamLeadRoles", label: "Team lead roles", fallback: 2 },
+  { key: "productionAppsShipped", label: "Production apps shipped", fallback: 7 },
 ];
 
 export const FOCUS_AREAS = [

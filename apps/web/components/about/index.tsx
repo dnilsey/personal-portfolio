@@ -1,10 +1,16 @@
-import type { ImageResponse } from "@portfolio/types";
+import type { ImageResponse, StatsResponse } from "@portfolio/types";
 import Image from "next/image";
 import Link from "next/link";
 import WithNavLayout from "../shared/layouts/WithNavLayout";
 import { STATS, FOCUS_AREAS, DETAILS } from "./data";
 
-const About = ({ image }: { image: ImageResponse }) => {
+const About = ({
+  image,
+  stats,
+}: {
+  image: ImageResponse;
+  stats: StatsResponse;
+}) => {
   return (
     <WithNavLayout>
       <div className="w-full font-poppins text-foreground px-6 sm:px-12 pt-6 md:pt-24 pb-24">
@@ -58,7 +64,8 @@ const About = ({ image }: { image: ImageResponse }) => {
           {STATS.map((stat) => (
             <div key={stat.label} className="px-3 py-6 sm:py-8 text-center">
               <div className="font-zalando-sans-expanded font-bold text-primary text-3xl sm:text-4xl">
-                {stat.value}
+                {stats[stat.key] ?? stat.fallback}
+                {stat.suffix}
               </div>
               <div className="mt-2 text-xs sm:text-sm text-muted-foreground">
                 {stat.label}
