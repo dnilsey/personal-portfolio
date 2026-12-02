@@ -3,20 +3,14 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { Prisma } from '../generated/prisma/client';
+import { Prisma, SocialLink } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { ProfileResponseDto } from './dto/profile-response.dto';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 import { ImagesService } from '../images/images.service';
 
-// Everything GET /profile returns: the portrait and the social links.
-const PROFILE_INCLUDE = {
-  portrait: true,
-  socials: { orderBy: { sortOrder: 'asc' } },
-} satisfies Prisma.ProfileInclude;
-
-type ProfileWithRelations = Prisma.ProfileGetPayload<{
-  include: typeof PROFILE_INCLUDE;
+type ProfileWithPortrait = Prisma.ProfileGetPayload<{
+  include: { portrait: true };
 }>;
 
 @Injectable()
@@ -26,17 +20,18 @@ export class ProfileService {
     private readonly images: ImagesService,
   ) {}
 
-  async getProfile(): Promise<ProfileResponseDto> {
+  async getProfile(id: number): Promise<ProfileResponseDto> {
     const profile = await this.prisma.profile.findUnique({
-      where: { id: 1 },
-      include: PROFILE_INCLUDE,
+      where: { id },
+      include: { portrait: true },
     });
 
     if (!profile) {
-      throw new NotFoundException('Profile has not been set up yet');
+      throw new NotFoundException('Profile not found');
     }
 
-    return this.toResponse(profile);
+    const socials = await this.getSocials(profile.id);
+    return this.toResponse(profile, socials);
   }
 
   async updateProfile(dto: UpdateProfileDto): Promise<ProfileResponseDto> {
@@ -48,12 +43,12 @@ export class ProfileService {
       throw new NotFoundException('Profile has not been set up yet');
     }
 
-    let profile: ProfileWithRelations;
+    let profile: ProfileWithPortrait;
     try {
       profile = await this.prisma.profile.update({
         where: { id: 1 },
         data: dto,
-        include: PROFILE_INCLUDE,
+        include: { portrait: true },
       });
     } catch (error) {
       if (
@@ -75,10 +70,22 @@ export class ProfileService {
       }
     }
 
-    return this.toResponse(profile);
+    const socials = await this.getSocials(profile.id);
+    return this.toResponse(profile, socials);
   }
 
-  private toResponse(profile: ProfileWithRelations): ProfileResponseDto {
+  // The profile's social links, looked up by the profile's id.
+  private getSocials(profileId: number): Promise<SocialLink[]> {
+    return this.prisma.socialLink.findMany({
+      where: { profileId },
+      orderBy: { sortOrder: 'asc' },
+    });
+  }
+
+  private toResponse(
+    profile: ProfileWithPortrait,
+    socials: SocialLink[],
+  ): ProfileResponseDto {
     return {
       name: profile.name,
       greeting: profile.greeting,
@@ -91,7 +98,7 @@ export class ProfileService {
             blurDataURL: profile.portrait.blurDataUrl ?? undefined,
           }
         : null,
-      socials: profile.socials.map(({ id, platform, url, sortOrder }) => ({
+      socials: socials.map(({ id, platform, url, sortOrder }) => ({
         id,
         platform,
         url,
