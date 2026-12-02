@@ -1,5 +1,7 @@
 import About from "@/components/about";
+import { getEducation } from "@/service/education";
 import { getFocusAreas } from "@/service/focus-areas";
+import { getLanguages } from "@/service/languages";
 import { getProfile } from "@/service/profile";
 import { getStats } from "@/service/stats";
 import { Metadata } from "next";
@@ -17,15 +19,23 @@ export default async function Page() {
   const [
     profile,
     focusAreas,
-    // education,
-    // languages,
+    education,
+    languages,
     stats,
   ] = await Promise.all([
     getProfile(),
     getFocusAreas(),
-    // getEducation(),
-    // getLanguages(),
+    getEducation(),
+    getLanguages(),
     getStats(),
   ]);
-  return <About profile={profile} focusAreas={focusAreas} stats={stats} />;
+  return (
+    <About
+      profile={profile}
+      focusAreas={focusAreas}
+      education={education}
+      languages={languages}
+      stats={stats}
+    />
+  );
 }
