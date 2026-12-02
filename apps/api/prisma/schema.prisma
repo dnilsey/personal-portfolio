@@ -60,24 +60,15 @@ model Profile {
   aboutImageId Int?
   aboutImage   Image? @relation("ProfileAboutImage", fields: [aboutImageId], references: [id], onDelete: SetNull)
 
-  socials     SocialLink[]
-  experiences Experience[]
-  focusAreas  FocusArea[]
-  education   Education[]
-  languages   Language[]
-
   @@map("profile")
 }
 
 model SocialLink {
   id        Int            @id @default(autoincrement())
-  profileId Int            @default(1)
-  profile   Profile        @relation(fields: [profileId], references: [id], onDelete: Cascade)
-  platform  SocialPlatform
+  platform  SocialPlatform @unique
   url       String
   sortOrder Int            @default(0)
 
-  @@unique([profileId, platform])
   @@map("social_links")
 }
 
@@ -86,14 +77,11 @@ model SocialLink {
 // "What I do": an area of work and the skills used in it.
 model FocusArea {
   id          Int              @id @default(autoincrement())
-  profileId   Int              @default(1)
-  profile     Profile          @relation(fields: [profileId], references: [id], onDelete: Cascade)
   title       String // "Build"
   description String
   sortOrder   Int              @default(0)
   skills      FocusAreaSkill[]
 
-  @@index([profileId])
   @@map("focus_areas")
 }
 
@@ -111,28 +99,22 @@ model FocusAreaSkill {
 }
 
 model Education {
-  id        Int     @id @default(autoincrement())
-  profileId Int     @default(1)
-  profile   Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  id        Int    @id @default(autoincrement())
   degree    String // "BS Computer Science"
   school    String // "De La Salle University – Dasmariñas"
   startYear Int?
   endYear   Int?
-  sortOrder Int     @default(0)
+  sortOrder Int    @default(0)
 
-  @@index([profileId])
   @@map("education")
 }
 
 model Language {
   id          Int                 @id @default(autoincrement())
-  profileId   Int                 @default(1)
-  profile     Profile             @relation(fields: [profileId], references: [id], onDelete: Cascade)
-  name        String // "English"
+  name        String              @unique // "English"
   proficiency LanguageProficiency
   sortOrder   Int                 @default(0)
 
-  @@unique([profileId, name])
   @@map("languages")
 }
 
@@ -185,8 +167,6 @@ model Project {
 
 model Experience {
   id           Int       @id @default(autoincrement())
-  profileId    Int       @default(1)
-  profile      Profile   @relation(fields: [profileId], references: [id], onDelete: Cascade)
   title        String
   company      String?
   description  String
@@ -196,7 +176,6 @@ model Experience {
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
 
-  @@index([profileId])
   @@map("experiences")
 }
 
