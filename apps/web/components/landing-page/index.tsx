@@ -46,8 +46,11 @@ const LandingPage = ({ profile }: { profile: ProfileResponse }) => {
               <div className="absolute inset-0 translate-x-3 translate-y-3 md:translate-x-5 md:translate-y-5 rounded-full border-2 border-primary" />
               <div className="relative w-full h-full overflow-hidden rounded-full bg-surface border border-border shadow-lg">
                 <Image
-                  src={profile?.portrait?.src ?? ""}
-                  alt={profile?.portrait?.alt ?? ""}
+                  src={
+                    profile?.portrait?.src ??
+                    "/images/landing-page-portrait.webp"
+                  }
+                  alt={profile?.portrait?.alt ?? "Profile Portrait"}
                   placeholder={
                     profile?.portrait?.blurDataURL ? "blur" : "empty"
                   }
@@ -55,7 +58,7 @@ const LandingPage = ({ profile }: { profile: ProfileResponse }) => {
                   fill
                   priority
                   sizes="(max-width: 640px) 160px, (max-width: 768px) 224px, 320px"
-                  className="object-fit object-top"
+                  className="object-contain object-top"
                 />
               </div>
             </div>
