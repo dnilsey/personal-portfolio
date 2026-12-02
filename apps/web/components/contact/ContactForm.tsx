@@ -3,7 +3,7 @@
 import { classNames, inputClass } from "@/lib/classnames";
 import { FormEvent, useEffect, useId, useRef, useState } from "react";
 import ArrowRight from "../shared/svgs/ArrowRight";
-import { CONTACT, Reason, REASONS, MESSAGE_MIN, MESSAGE_MAX } from "./data";
+import { Reason, REASONS, MESSAGE_MIN, MESSAGE_MAX } from "./data";
 import { buildEmail } from "@/utils/buildEmail";
 import { ErrorText } from "./ErrorText";
 
@@ -30,7 +30,7 @@ const validate = (fields: Fields): Partial<Record<FieldName, string>> => {
   return errors;
 };
 
-const ContactForm = () => {
+const ContactForm = ({ email }: { email: string }) => {
   const formId = useId();
   const [reason, setReason] = useState<Reason>(REASONS[0]);
   const [fields, setFields] = useState<Fields>(EMPTY);
@@ -69,7 +69,7 @@ const ContactForm = () => {
     }
     const { subject, body } = buildEmail(reason, fields);
     window.location.assign(
-      `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+      `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
     );
     setSent(true);
   };
@@ -78,7 +78,7 @@ const ContactForm = () => {
     const { subject, body } = buildEmail(reason, fields);
     try {
       await navigator.clipboard.writeText(
-        `To: ${CONTACT.email}\nSubject: ${subject}\n\n${body}`,
+        `To: ${email}\nSubject: ${subject}\n\n${body}`,
       );
       setCopied(true);
     } catch {
@@ -111,7 +111,7 @@ const ContactForm = () => {
         </p>
         <p className="mt-4 leading-relaxed text-muted-foreground">
           Nothing opened? Copy the message and send it to{" "}
-          <span className="font-semibold text-foreground">{CONTACT.email}</span>
+          <span className="font-semibold text-foreground">{email}</span>
           .
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-3">

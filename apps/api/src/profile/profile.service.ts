@@ -93,7 +93,9 @@ export class ProfileService {
       headline: profile.headline,
       bio: profile.bio,
       aboutParagraphs: profile.aboutParagraphs,
+      email: profile.email,
       location: profile.location,
+      openToWork: profile.openToWork,
       portrait: profile.portrait
         ? {
             src: profile.portrait.url,
