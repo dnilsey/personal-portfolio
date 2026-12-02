@@ -1,12 +1,9 @@
 import type { ProfileResponse } from "@portfolio/types";
 import { apiFetch } from "@/lib/interceptor";
 
-// The site owner's row in the API's profile table.
-const PROFILE_ID = 1;
-
 export async function getProfile(): Promise<ProfileResponse> {
   try {
-    const profile = await apiFetch<ProfileResponse>(`/profile/${PROFILE_ID}`, {
+    const profile = await apiFetch<ProfileResponse>("/profile", {
       next: { revalidate: 60, tags: ["profile"] },
     });
     // A response cached before `socials` was added won't have it.

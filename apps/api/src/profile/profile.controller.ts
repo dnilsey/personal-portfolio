@@ -1,12 +1,4 @@
-import {
-  Body,
-  Controller,
-  Get,
-  Param,
-  ParseIntPipe,
-  Patch,
-  UseGuards,
-} from '@nestjs/common';
+import { Body, Controller, Get, Patch, UseGuards } from '@nestjs/common';
 import {
   ApiBadRequestResponse,
   ApiBearerAuth,
@@ -26,15 +18,16 @@ import { ProfileService } from './profile.service';
 export class ProfileController {
   constructor(private readonly profileService: ProfileService) {}
 
-  @Get(':id')
+  @Get()
   @ApiOkResponse({
     type: ProfileResponseDto,
     description: 'The profile with its portrait and social links',
   })
-  @ApiBadRequestResponse({ description: 'The id is not a number' })
-  @ApiNotFoundResponse({ description: 'No profile has this id' })
-  getProfile(@Param('id', ParseIntPipe) id: number) {
-    return this.profileService.getProfile(id);
+  @ApiNotFoundResponse({
+    description: 'The profile row has not been created yet',
+  })
+  getProfile() {
+    return this.profileService.getProfile();
   }
 
   @Patch()
