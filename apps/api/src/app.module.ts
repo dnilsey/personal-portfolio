@@ -9,6 +9,8 @@ import { StatsModule } from './stats/stats.module';
 import { ExperiencesModule } from './experiences/experiences.module';
 import { FocusAreaModule } from './focus-area/focus-area.module';
 import { ProjectsModule } from './projects/projects.module';
+import { SkillAreasModule } from './skill-areas/skill-areas.module';
+import { SkillsModule } from './skills/skills.module';
 
 @Module({
   imports: [
@@ -22,6 +24,8 @@ import { ProjectsModule } from './projects/projects.module';
     ExperiencesModule,
     FocusAreaModule,
     ProjectsModule,
+    SkillAreasModule,
+    SkillsModule,
   ],
   controllers: [],
   providers: [],
