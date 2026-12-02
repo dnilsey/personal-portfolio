@@ -1,6 +1,9 @@
 import {
   Body,
   Controller,
+  Delete,
+  HttpCode,
+  HttpStatus,
   Param,
   ParseIntPipe,
   Patch,
@@ -13,6 +16,7 @@ import {
   ApiConflictResponse,
   ApiCreatedResponse,
   ApiForbiddenResponse,
+  ApiNoContentResponse,
   ApiNotFoundResponse,
   ApiOkResponse,
   ApiTags,
@@ -79,5 +83,18 @@ export class SocialController {
     @Body() dto: UpdateSocialDto,
   ): Promise<SocialResponseDto> {
     return this.socialService.updateSocial(id, dto);
+  }
+
+  @Delete(':id')
+  @UseGuards(AdminGuard)
+  @ApiBearerAuth()
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiNoContentResponse({ description: 'The social link was deleted' })
+  @ApiBadRequestResponse({ description: 'The id is not a number' })
+  @ApiNotFoundResponse({ description: 'Social link not found' })
+  @ApiUnauthorizedResponse({ description: 'Missing, invalid or expired token' })
+  @ApiForbiddenResponse({ description: 'Logged in, but not the admin' })
+  deleteSocial(@Param('id', ParseIntPipe) id: number): Promise<void> {
+    return this.socialService.deleteSocial(id);
   }
 }
