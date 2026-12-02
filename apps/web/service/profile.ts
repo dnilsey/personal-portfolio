@@ -44,5 +44,8 @@ export const FALLBACK_PROFILE: ProfileResponse = {
     src: "/images/about-page-image.jpg",
     alt: "About Image",
   },
-  aboutParagraphs: [],
+  aboutParagraphs: [
+    "I've spent 7+ years building web and mobile products, from the interface people use to the APIs and cloud services behind it. I currently lead a front-end team at GSS Lab, and before that I was a Full Stack Team Lead at Klaudsol.",
+    "I care about shipping reliable software and helping the people around me do their best work, whether that's mentoring a developer, planning a sprint, or clarifying requirements directly with a client.",
+  ],
 };
