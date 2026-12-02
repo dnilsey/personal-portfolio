@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import type { ProjectResponse } from "@portfolio/types";
 import WithNavLayout from "../shared/layouts/WithNavLayout";
 import LiveDemos from "./demos";
+import type { SkillGroup } from "./groupSkills";
 import { SkillExplorer, SkillExplorerFromUrl } from "./SkillExplorer";
 
 const PRINCIPLES = [
@@ -81,7 +82,13 @@ const BUILT_WITH = [
   },
 ];
 
-const Skills = ({ projects }: { projects: ProjectResponse[] }) => {
+const Skills = ({
+  areas,
+  projects,
+}: {
+  areas: SkillGroup[];
+  projects: ProjectResponse[];
+}) => {
   return (
     <WithNavLayout>
       <div className="w-full font-poppins text-foreground px-6 sm:px-12 pt-6 md:pt-24 pb-24">
@@ -100,11 +107,15 @@ const Skills = ({ projects }: { projects: ProjectResponse[] }) => {
         </header>
 
         {/* Skill explorer */}
-        <section aria-label="Skill explorer" className="mt-10">
-          <Suspense fallback={<SkillExplorer projects={projects} />}>
-            <SkillExplorerFromUrl projects={projects} />
-          </Suspense>
-        </section>
+        {areas.length > 0 && (
+          <section aria-label="Skill explorer" className="mt-10">
+            <Suspense
+              fallback={<SkillExplorer areas={areas} projects={projects} />}
+            >
+              <SkillExplorerFromUrl areas={areas} projects={projects} />
+            </Suspense>
+          </section>
+        )}
 
         <LiveDemos />
 
