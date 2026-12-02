@@ -9,6 +9,9 @@ import { ProfileResponseDto } from './dto/profile-response.dto';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 import { ImagesService } from '../images/images.service';
 
+// The profile table allows only one row (CHECK id = 1), so every query uses it.
+const PROFILE_ID = 1;
+
 type ProfileWithPortrait = Prisma.ProfileGetPayload<{
   include: { portrait: true; aboutImage: true };
 }>;
@@ -20,23 +23,23 @@ export class ProfileService {
     private readonly images: ImagesService,
   ) {}
 
-  async getProfile(id: number): Promise<ProfileResponseDto> {
+  async getProfile(): Promise<ProfileResponseDto> {
     const profile = await this.prisma.profile.findUnique({
-      where: { id },
+      where: { id: PROFILE_ID },
       include: { portrait: true, aboutImage: true },
     });
 
     if (!profile) {
-      throw new NotFoundException('Profile not found');
+      throw new NotFoundException('Profile has not been set up yet');
     }
 
-    const socials = await this.getSocials(profile.id);
+    const socials = await this.getSocials();
     return this.toResponse(profile, socials);
   }
 
   async updateProfile(dto: UpdateProfileDto): Promise<ProfileResponseDto> {
     const before = await this.prisma.profile.findUnique({
-      where: { id: 1 },
+      where: { id: PROFILE_ID },
       select: { portraitId: true, aboutImageId: true },
     });
     if (!before) {
@@ -46,7 +49,7 @@ export class ProfileService {
     let profile: ProfileWithPortrait;
     try {
       profile = await this.prisma.profile.update({
-        where: { id: 1 },
+        where: { id: PROFILE_ID },
         data: dto,
         include: { portrait: true, aboutImage: true },
       });
@@ -70,14 +73,12 @@ export class ProfileService {
       }
     }
 
-    const socials = await this.getSocials(profile.id);
+    const socials = await this.getSocials();
     return this.toResponse(profile, socials);
   }
 
-  // The profile's social links, looked up by the profile's id.
-  private getSocials(profileId: number): Promise<SocialLink[]> {
+  private getSocials(): Promise<SocialLink[]> {
     return this.prisma.socialLink.findMany({
-      where: { profileId },
       orderBy: { sortOrder: 'asc' },
     });
   }
