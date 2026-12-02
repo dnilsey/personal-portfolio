@@ -6,3 +6,4 @@ export * from "./stats";
 export * from "./experience";
 export * from "./focusArea";
 export * from "./skills";
+export * from "./project";
