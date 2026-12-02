@@ -1,16 +1,19 @@
-import type { ImageResponse, StatsResponse } from "@portfolio/types";
 import Image from "next/image";
 import Link from "next/link";
 import WithNavLayout from "../shared/layouts/WithNavLayout";
-import { STATS, FOCUS_AREAS, DETAILS } from "./data";
+import { FOCUS_AREAS, DETAILS } from "./data";
+import { ProfileResponse, StatsResponse } from "@portfolio/types";
 
 const About = ({
-  image,
+  profile,
   stats,
 }: {
-  image: ImageResponse;
+  profile: ProfileResponse;
   stats: StatsResponse;
 }) => {
+  // The first paragraph is the lead; the rest are shown in a muted color.
+  const [firstParagraph, ...otherParagraphs] = profile.aboutParagraphs ?? [];
+
   return (
     <WithNavLayout>
       <div className="w-full font-poppins text-foreground px-6 sm:px-12 pt-6 md:pt-24 pb-24">
@@ -18,17 +21,25 @@ const About = ({
         <section className="grid grid-cols-1 md:grid-cols-[1fr_1.4fr] gap-10 md:gap-16 items-center">
           <div className="flex justify-center">
             <div className="relative w-48 sm:w-60 md:w-72 lg:w-80 aspect-square">
-              {/* Offset accent ring, matching the landing page portrait */}
               <div className="absolute inset-0 translate-x-3 translate-y-3 md:translate-x-5 md:translate-y-5 rounded-full border-2 border-primary" />
               <div className="relative w-full h-full overflow-hidden rounded-full bg-surface border border-border shadow-lg">
                 <Image
-                  src={image.src}
-                  alt={image.alt}
-                  placeholder={image.blurDataURL ? "blur" : "empty"}
-                  blurDataURL={image.blurDataURL}
+                  src={
+                    profile?.aboutImage?.src ?? "/images/about-page-image.jpg"
+                  }
+                  alt={profile?.aboutImage?.alt ?? "About Image"}
+                  placeholder={
+                    profile?.aboutImage?.blurDataURL ? "blur" : "empty"
+                  }
+                  blurDataURL={profile?.aboutImage?.blurDataURL}
                   fill
                   priority
-                  sizes="(max-width: 640px) 192px, (max-width: 768px) 240px, 320px"
+                  // 1.5x the circle's width at each breakpoint (w-48, sm:w-60,
+                  // md:w-72, lg:w-80). With object-cover, a 3:2 landscape photo is
+                  // drawn 1.5x wider than the circle so its height fills it; this
+                  // keeps it sharp while still downloading far less than the full
+                  // screen width.
+                  sizes="(min-width: 1024px) 480px, (min-width: 768px) 432px, (min-width: 640px) 360px, 288px"
                   className="object-cover"
                 />
               </div>
@@ -40,38 +51,33 @@ const About = ({
               About me
             </div>
             <h1 className="mt-3 font-zalando-sans-expanded font-bold tracking-wide text-3xl sm:text-4xl lg:text-5xl">
-              Software Engineer &amp; Team Lead
+              {profile.headline}
             </h1>
             <div className="mt-6 max-w-prose space-y-4 text-base sm:text-lg leading-relaxed text-foreground">
-              <p>
-                I&apos;ve spent 7+ years building web and mobile products, from
-                the interface people use to the APIs and cloud services behind
-                it. I currently lead a front-end team at GSS Lab, and before
-                that I was a Full Stack Team Lead at Klaudsol.
-              </p>
-              <p className="text-muted-foreground">
-                I care about shipping reliable software and helping the people
-                around me do their best work, whether that&apos;s mentoring a
-                developer, planning a sprint, or clarifying requirements
-                directly with a client.
-              </p>
+              {firstParagraph && <p>{firstParagraph}</p>}
+              {otherParagraphs.map((paragraph, index) => (
+                <p className="text-muted-foreground" key={index}>
+                  {paragraph}
+                </p>
+              ))}
             </div>
           </div>
         </section>
 
         {/* Stats */}
         <section className="mt-16 md:mt-24 grid grid-cols-3 divide-x divide-border rounded-2xl border border-border bg-surface">
-          {STATS.map((stat) => (
-            <div key={stat.label} className="px-3 py-6 sm:py-8 text-center">
-              <div className="font-zalando-sans-expanded font-bold text-primary text-3xl sm:text-4xl">
-                {stats[stat.key] ?? stat.fallback}
-                {stat.suffix}
+          {Object.entries(stats).map(([key, value]) => {
+            return (
+              <div key={key} className="px-3 py-6 sm:py-8 text-center">
+                <div className="font-zalando-sans-expanded font-bold text-primary text-3xl sm:text-4xl">
+                  {value}
+                </div>
+                <div className="mt-2 text-xs sm:text-sm text-muted-foreground">
+                  {key}
+                </div>
               </div>
-              <div className="mt-2 text-xs sm:text-sm text-muted-foreground">
-                {stat.label}
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </section>
 
         {/* What I do */}
