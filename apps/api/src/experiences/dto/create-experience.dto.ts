@@ -7,6 +7,7 @@ import {
   IsString,
   Matches,
   MaxLength,
+  ValidateIf,
 } from 'class-validator';
 import type { CreateExperienceRequest } from '@portfolio/types';
 import { Trim, TrimToUndefined } from '../../common/transforms';
@@ -59,7 +60,8 @@ export class CreateExperienceDto implements CreateExperienceRequest {
     default: false,
     description: 'Counted by the "Team lead roles" stat',
   })
-  @IsOptional()
+  // Not @IsOptional(), which would also allow null.
+  @ValidateIf((_, value) => value !== undefined)
   @IsBoolean()
   isLeadership?: boolean;
 }
