@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Color tokens. Components use the semantic names (bg-background,
+ * text-foreground, bg-primary, ...) and never need a `dark:` variant —
+ * the values below swap automatically when <html> has the `dark` class.
+ */
+:root {
+  --background: #faf7f2; /* warm paper */
+  --surface: #ffffff; /* cards, nav, inputs */
+  --surface-muted: #f1ece3; /* hover states, subtle fills */
+  --foreground: #1f1a17; /* main text */
+  --muted-foreground: #6b625a; /* secondary text */
+  --border: #e6dfd4;
+  --primary: #b4532a; /* terracotta accent */
+  --primary-hover: #9a4522;
+  --primary-foreground: #ffffff; /* text on primary */
+  --danger: #b42318; /* form errors */
+  color-scheme: light;
+}
+
+.dark {
+  --background: #161311;
+  --surface: #211d1a;
+  --surface-muted: #2c2723;
+  --foreground: #f3eee8;
+  --muted-foreground: #a89f96;
+  --border: #3a332d;
+  --primary: #f08a5d; /* coral accent */
+  --primary-hover: #f4a27d;
+  --primary-foreground: #161311;
+  --danger: #f97066;
+  color-scheme: dark;
+}
+
+@theme inline {
+  /* Font files are self-hosted by next/font in app/layout.tsx */
+  --font-poppins: var(--next-font-poppins), sans-serif;
+  --font-zalando-sans-expanded: var(--next-font-zalando-sans-expanded), sans-serif;
+
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-danger: var(--danger);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
