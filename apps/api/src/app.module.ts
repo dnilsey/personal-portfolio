@@ -4,6 +4,7 @@ import { ProfileModule } from './profile/profile.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { AuthModule } from './auth/auth.module';
 import { ImagesModule } from './images/images.module';
+import { SocialModule } from './socials/social.module';
 
 @Module({
   imports: [
@@ -12,6 +13,7 @@ import { ImagesModule } from './images/images.module';
     ProfileModule,
     AuthModule,
     ImagesModule,
+    SocialModule,
   ],
   controllers: [],
   providers: [],
