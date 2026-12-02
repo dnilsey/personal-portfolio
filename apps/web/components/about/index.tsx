@@ -31,6 +31,12 @@ const About = ({
                   blurDataURL={profile?.aboutImage?.blurDataURL}
                   fill
                   priority
+                  // 1.5x the circle's width at each breakpoint (w-48, sm:w-60,
+                  // md:w-72, lg:w-80). With object-cover, a 3:2 landscape photo is
+                  // drawn 1.5x wider than the circle so its height fills it; this
+                  // keeps it sharp while still downloading far less than the full
+                  // screen width.
+                  sizes="(min-width: 1024px) 480px, (min-width: 768px) 432px, (min-width: 640px) 360px, 288px"
                   className="object-cover"
                 />
               </div>
