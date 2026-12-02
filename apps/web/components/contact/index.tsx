@@ -15,8 +15,8 @@ const Contact = ({ profile }: { profile: ProfileResponse }) => {
             Let&apos;s work together
           </h1>
           <p className="mt-4 max-w-prose text-base sm:text-lg leading-relaxed text-muted-foreground">
-            Hiring for a front-end or senior engineering role, or have a project
-            in mind? Send me a message. I usually reply within a day or two.
+            Hiring a software engineer or team lead, or have a project in mind?
+            Send me a message. I usually reply within a day or two.
           </p>
           {profile.openToWork && (
             <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium">

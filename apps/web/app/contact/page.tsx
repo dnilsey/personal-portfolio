@@ -3,9 +3,9 @@ import { getProfile } from "@/service/profile";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Nilsey Diaz | Contact Page",
+  title: "Contact | Nilsey Diaz",
   description:
-    "Get in touch with Nilsey Diaz about front-end and senior software engineering roles or freelance projects.",
+    "Get in touch with Nilsey Diaz about software engineering and team lead roles or freelance projects.",
 };
 
 export default async function Page() {
