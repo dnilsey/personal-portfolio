@@ -11,6 +11,9 @@ const About = ({
   profile: ProfileResponse;
   stats: StatsResponse;
 }) => {
+  // The first paragraph is the lead; the rest are shown in a muted color.
+  const [firstParagraph, ...otherParagraphs] = profile.aboutParagraphs ?? [];
+
   return (
     <WithNavLayout>
       <div className="w-full font-poppins text-foreground px-6 sm:px-12 pt-6 md:pt-24 pb-24">
@@ -51,11 +54,10 @@ const About = ({
               {profile.headline}
             </h1>
             <div className="mt-6 max-w-prose space-y-4 text-base sm:text-lg leading-relaxed text-foreground">
-              <p>{profile?.aboutParagraphs?.slice(0, 1)}</p>
-
-              {profile?.aboutParagraphs?.slice(1)?.map((i, index) => (
+              {firstParagraph && <p>{firstParagraph}</p>}
+              {otherParagraphs.map((paragraph, index) => (
                 <p className="text-muted-foreground" key={index}>
-                  {i}
+                  {paragraph}
                 </p>
               ))}
             </div>
