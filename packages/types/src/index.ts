@@ -8,3 +8,5 @@ export * from "./focusArea";
 export * from "./skills";
 export * from "./project";
 export * from "./skillArea";
+export * from "./education";
+export * from "./language";

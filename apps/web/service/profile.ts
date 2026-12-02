@@ -41,6 +41,7 @@ export const FALLBACK_PROFILE: ProfileResponse = {
     src: "/images/about-page-image.jpg",
     alt: "Illustration of a person meditating, surrounded by work icons",
   },
+  location: "Makati City, Metro Manila, Philippines",
   aboutParagraphs: [
     "I've been building web and mobile products since 2019, from the interface people use to the APIs and cloud services behind it. I currently lead a front-end team at GSS Lab, and before that I was a Full Stack Tech Lead at Klaudsol.",
     "I care about shipping reliable software and helping the people around me do their best work, whether that's mentoring a developer, planning a sprint, or clarifying requirements directly with a client.",

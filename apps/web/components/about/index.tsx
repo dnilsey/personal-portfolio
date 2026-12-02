@@ -2,41 +2,60 @@ import Image from "next/image";
 import Link from "next/link";
 import WithNavLayout from "../shared/layouts/WithNavLayout";
 import type {
+  EducationResponse,
   FocusAreaResponse,
+  LanguageProficiency,
+  LanguageResponse,
   ProfileResponse,
   StatsResponse,
 } from "@portfolio/types";
 
-// Hardcoded until the education and languages endpoints exist.
-const DETAILS = [
-  {
-    label: "Education",
-    value: "BS Computer Science",
-    note: "De La Salle University – Dasmariñas",
-  },
-  {
-    label: "Languages",
-    value: "English, Filipino",
-    note: "Professional · Native",
-  },
-  {
-    label: "Based in",
-    value: "Tagaytay City",
-    note: "Cavite, Philippines",
-  },
-];
+const PROFICIENCY_LABELS: Record<LanguageProficiency, string> = {
+  NATIVE: "Native",
+  FLUENT: "Fluent",
+  PROFESSIONAL: "Professional",
+  CONVERSATIONAL: "Conversational",
+};
 
 const About = ({
   profile,
   focusAreas,
+  education,
+  languages,
   stats,
 }: {
   profile: ProfileResponse;
   focusAreas: FocusAreaResponse[];
+  education: EducationResponse[];
+  languages: LanguageResponse[];
   stats: StatsResponse;
 }) => {
   // The first paragraph is the lead; the rest are shown in a muted color.
   const [firstParagraph, ...otherParagraphs] = profile.aboutParagraphs ?? [];
+
+  // A detail with nothing to show is left out.
+  const details = [
+    ...education.map((item) => ({
+      key: `education-${item.id}`,
+      label: "Education",
+      value: item.degree,
+      note: item.school,
+    })),
+    {
+      key: "languages",
+      label: "Languages",
+      value: languages.map((language) => language.name).join(", "),
+      note: languages
+        .map((language) => PROFICIENCY_LABELS[language.proficiency])
+        .join(" · "),
+    },
+    {
+      key: "location",
+      label: "Based in",
+      value: profile.location,
+      note: "",
+    },
+  ].filter((detail) => detail.value);
 
   // The number after ?? shows while the API has no data for that stat.
   const statItems = [
@@ -149,16 +168,20 @@ const About = ({
         {/* Details */}
         <section className="mt-16 md:mt-24">
           <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            {DETAILS.map((detail) => (
+            {details.map((detail) => (
               <div
-                key={detail.label}
+                key={detail.key}
                 className="border-l-4 border-primary pl-4"
               >
                 <dt className="text-sm uppercase tracking-widest text-muted-foreground">
                   {detail.label}
                 </dt>
                 <dd className="mt-1 text-lg font-semibold">{detail.value}</dd>
-                <dd className="text-sm text-muted-foreground">{detail.note}</dd>
+                {detail.note && (
+                  <dd className="text-sm text-muted-foreground">
+                    {detail.note}
+                  </dd>
+                )}
               </div>
             ))}
           </dl>
