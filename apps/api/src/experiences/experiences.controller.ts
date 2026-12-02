@@ -1,9 +1,10 @@
-import { Body, Controller, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
 import {
   ApiBadRequestResponse,
   ApiBearerAuth,
   ApiCreatedResponse,
   ApiForbiddenResponse,
+  ApiOkResponse,
   ApiTags,
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
@@ -16,6 +17,15 @@ import { CreateExperienceDto } from './dto/create-experience.dto';
 @Controller('experiences')
 export class ExperiencesController {
   constructor(private readonly experiencesService: ExperiencesService) {}
+
+  @Get()
+  @ApiOkResponse({
+    type: [ExperienceResponseDto],
+    description: 'All experiences, current role first, then newest to oldest',
+  })
+  getExperiences() {
+    return this.experiencesService.getExperiences();
+  }
 
   @Post()
   @UseGuards(AdminGuard)
