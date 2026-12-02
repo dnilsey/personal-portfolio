@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Poppins, Zalando_Sans_Expanded } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider, themeInitScript } from "../context/ThemeContext";
+import { ThemeProvider } from "../context/ThemeContext";
 
 const poppins = Poppins({
   variable: "--next-font-poppins",
@@ -28,7 +28,6 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <meta name="format-detection" content="telephone=no" />
 
         <link rel="icon" type="image/x-icon" href="/favicon.ico" />
