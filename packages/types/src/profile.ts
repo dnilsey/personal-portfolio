@@ -10,7 +10,9 @@ export interface ProfileResponse {
   socials: SocialResponse[];
   aboutImage: ImageResponse | null;
   aboutParagraphs: string[];
+  email: string;
   location: string;
+  openToWork: boolean;
 }
 
 export interface UpdateProfileRequest {
