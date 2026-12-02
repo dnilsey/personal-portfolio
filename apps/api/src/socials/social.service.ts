@@ -59,9 +59,34 @@ export class SocialService {
       throw error;
     }
   }
+
+  async deleteSocial(id: number): Promise<void> {
+    try {
+      await this.prisma.socialLink.delete({ where: { id } });
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2025'
+      ) {
+        throw new NotFoundException('Social link not found');
+      }
+      throw error;
+    }
+  }
+
+  async deleteSocialsByProfile(profileId: number): Promise<void> {
+    const profile = await this.prisma.profile.findUnique({
+      where: { id: profileId },
+      select: { id: true },
+    });
+    if (!profile) {
+      throw new NotFoundException('Profile not found');
+    }
+
+    await this.prisma.socialLink.deleteMany({ where: { profileId } });
+  }
 }
 
-// Leave out profileId: there is only one profile, so clients don't need it.
 function toSocialResponse({
   id,
   platform,
