@@ -28,7 +28,7 @@ export const FALLBACK_EXPERIENCES: ExperienceResponse[] = [
     title: "Fullstack Developer – Tech Lead",
     company: "Klaudsol Philippines Inc.",
     description:
-      "Led development as tech lead, mentoring developers and reviewing their code while maintaining version-control practices and codebase integrity. Designed and developed scalable web applications using Next.js, React, TypeScript, Chakra UI, HTML, CSS, and Node.js, on AWS services including Amplify, Aurora Serverless, S3, CloudWatch, SES, and Route 53. Performed unit, integration, and end-to-end testing and ensured cross-browser and cross-device compatibility. Monitored application performance and security vulnerabilities. Coordinated with clients to gather requirements, define project scope, and support technical discussions and demos, and facilitated daily stand-ups and sprint planning.",
+      "Led development as tech lead, mentoring developers and reviewing their code while maintaining version-control practices and codebase integrity. Designed and developed scalable web applications using Next.js, React, TypeScript, Tailwind CSS, Chakra UI, HTML, CSS, Node.js, and NestJS, on AWS services including Amplify, Lambda, RDS, Aurora Serverless, S3, CloudWatch, SES, and Route 53. Performed unit, integration, and end-to-end testing and ensured cross-browser and cross-device compatibility. Monitored application performance and security vulnerabilities. Coordinated with clients to gather requirements, define project scope, and support technical discussions and demos, and facilitated daily stand-ups and sprint planning.",
     startDate: "2021-01-01",
     endDate: "2023-11-01",
     isLeadership: true,
@@ -38,7 +38,7 @@ export const FALLBACK_EXPERIENCES: ExperienceResponse[] = [
     title: "Application Developer",
     company: "Telus International Philippines",
     description:
-      "Modernized an existing codebase and built tools to improve service procedures using PHP, React, JavaScript, jQuery, HTML, CSS, ColdFusion, MySQL, and Google Cloud Platform. Maintained, managed, and deployed complex software systems, and investigated and resolved production issues reported by monitoring tools and customers.",
+      "Modernized an existing codebase and built tools to improve service procedures using PHP, React, TypeScript, JavaScript, jQuery, HTML, CSS, ColdFusion, MySQL, and Google Cloud Platform. Maintained, managed, and deployed complex software systems, and investigated and resolved production issues reported by monitoring tools and customers.",
     startDate: "2019-08-01",
     endDate: "2021-01-01",
     isLeadership: false,

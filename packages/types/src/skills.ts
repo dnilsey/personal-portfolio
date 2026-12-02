@@ -17,3 +17,19 @@ export interface SkillResponse extends SkillSummary {
   focusAreaId: number | null;
   focusSortOrder: number;
 }
+
+export interface CreateSkillRequest {
+  slug: string;
+  name: string;
+  level: SkillLevel;
+  years: number;
+  summary: string;
+  highlights: string[];
+  demo?: string | null;
+  sortOrder?: number;
+  areaId: number;
+  focusAreaId?: number | null;
+  focusSortOrder?: number;
+}
+
+export type UpdateSkillRequest = Partial<CreateSkillRequest>;
