@@ -10,7 +10,7 @@ import { UpdateProfileDto } from './dto/update-profile.dto';
 import { ImagesService } from '../images/images.service';
 
 type ProfileWithPortrait = Prisma.ProfileGetPayload<{
-  include: { portrait: true };
+  include: { portrait: true; aboutImage: true };
 }>;
 
 @Injectable()
@@ -23,7 +23,7 @@ export class ProfileService {
   async getProfile(id: number): Promise<ProfileResponseDto> {
     const profile = await this.prisma.profile.findUnique({
       where: { id },
-      include: { portrait: true },
+      include: { portrait: true, aboutImage: true },
     });
 
     if (!profile) {
@@ -48,7 +48,7 @@ export class ProfileService {
       profile = await this.prisma.profile.update({
         where: { id: 1 },
         data: dto,
-        include: { portrait: true },
+        include: { portrait: true, aboutImage: true },
       });
     } catch (error) {
       if (
@@ -91,6 +91,7 @@ export class ProfileService {
       greeting: profile.greeting,
       headline: profile.headline,
       bio: profile.bio,
+      aboutParagraphs: profile.aboutParagraphs,
       portrait: profile.portrait
         ? {
             src: profile.portrait.url,
@@ -104,6 +105,13 @@ export class ProfileService {
         url,
         sortOrder,
       })),
+      aboutImage: profile.aboutImage
+        ? {
+            src: profile.aboutImage.url,
+            alt: profile.aboutImage.alt,
+            blurDataURL: profile.aboutImage.blurDataUrl ?? undefined,
+          }
+        : null,
     };
   }
 }

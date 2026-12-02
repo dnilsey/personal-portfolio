@@ -8,6 +8,8 @@ export interface ProfileResponse {
   bio: string;
   portrait: ImageResponse | null;
   socials: SocialResponse[];
+  aboutImage: ImageResponse | null;
+  aboutParagraphs: string[];
 }
 
 export interface UpdateProfileRequest {
