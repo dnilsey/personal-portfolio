@@ -1,14 +1,21 @@
-import { PLACEHOLDER_PROJECTS } from "@/components/projects/data";
 import Skills from "@/components/skills";
+import { groupSkills } from "@/components/skills/groupSkills";
+import { getProjects } from "@/service/projects";
+import { getSkillAreas } from "@/service/skill-areas";
+import { getSkills } from "@/service/skills";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Nilsey Diaz | Skills Page",
+  title: "Skills | Nilsey Diaz",
   description:
-    "Front-end and senior software engineering skills: React, Next.js, TypeScript, React Native, Node.js, AWS, and team leadership.",
+    "Nilsey Diaz's skills as a software engineer and team lead: React, Next.js, TypeScript, React Native, Node.js, NestJS, AWS, Google Cloud, and team leadership.",
 };
 
-export default function Page() {
-  // TODO: replace with projects fetched from the API.
-  return <Skills projects={PLACEHOLDER_PROJECTS} />;
+export default async function Page() {
+  const [areas, skills, projects] = await Promise.all([
+    getSkillAreas(),
+    getSkills(),
+    getProjects(),
+  ]);
+  return <Skills areas={groupSkills(areas, skills)} projects={projects} />;
 }

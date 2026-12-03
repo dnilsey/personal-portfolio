@@ -4,33 +4,52 @@ import { classNames } from "@/lib/classnames";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { Project } from "../projects/data";
-import { findSkill, Skill, SKILL_AREAS } from "./data";
+import type {
+  ProjectResponse,
+  SkillLevel,
+  SkillResponse,
+} from "@portfolio/types";
+import type { SkillGroup } from "./groupSkills";
 import { useRovingTabs } from "./useRovingTabs";
 
 type Props = {
-  projects: Project[];
-  initialSkillId?: string | null;
+  areas: SkillGroup[];
+  projects: ProjectResponse[];
+  initialSkillSlug?: string | null;
 };
 
-const LEVEL_STYLES: Record<Skill["level"], string> = {
-  Expert: "bg-primary text-primary-foreground",
-  Advanced: "bg-surface-muted text-primary",
-  Proficient: "bg-surface-muted text-muted-foreground",
+const LEVEL_STYLES: Record<SkillLevel, string> = {
+  EXPERT: "bg-primary text-primary-foreground",
+  ADVANCED: "bg-surface-muted text-primary",
+  PROFICIENT: "bg-surface-muted text-muted-foreground",
+};
+
+const LEVEL_LABELS: Record<SkillLevel, string> = {
+  EXPERT: "Expert",
+  ADVANCED: "Advanced",
+  PROFICIENT: "Proficient",
+};
+
+const findSkill = (areas: SkillGroup[], slug: string | null) => {
+  for (const area of areas) {
+    const skill = area.skills.find((item) => item.slug === slug);
+    if (skill) return { area, skill };
+  }
+  return null;
 };
 
 const SkillDetail = ({
   skill,
   projects,
 }: {
-  skill: Skill;
-  projects: Project[];
+  skill: SkillResponse;
+  projects: ProjectResponse[];
 }) => {
   const [copied, setCopied] = useState(false);
   const usedIn = projects.filter((project) => project.tech.includes(skill.name));
 
   const copyLink = async () => {
-    const url = `${window.location.origin}${window.location.pathname}?skill=${skill.id}`;
+    const url = `${window.location.origin}${window.location.pathname}?skill=${skill.slug}`;
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
@@ -49,7 +68,7 @@ const SkillDetail = ({
             "rounded-full px-3 py-1 text-xs font-medium uppercase tracking-widest",
           )}
         >
-          {skill.level}
+          {LEVEL_LABELS[skill.level]}
         </span>
         <span className="text-sm text-muted-foreground">
           {skill.years}+ years
@@ -121,33 +140,32 @@ const SkillDetail = ({
   );
 };
 
-export const SkillExplorer = ({ projects, initialSkillId }: Props) => {
-  const initial = findSkill(initialSkillId ?? null);
-  const [areaId, setAreaId] = useState(initial?.area.id ?? SKILL_AREAS[0].id);
-  const [skillId, setSkillId] = useState(
-    initial?.skill.id ?? SKILL_AREAS[0].skills[0].id,
+export const SkillExplorer = ({ areas, projects, initialSkillSlug }: Props) => {
+  const initial = findSkill(areas, initialSkillSlug ?? null);
+  const [areaSlug, setAreaSlug] = useState(initial?.area.slug ?? areas[0].slug);
+  const [skillSlug, setSkillSlug] = useState(
+    initial?.skill.slug ?? areas[0].skills[0].slug,
   );
 
-  const areaIndex = SKILL_AREAS.findIndex((area) => area.id === areaId);
-  const area = SKILL_AREAS[areaIndex];
+  const area = areas.find((item) => item.slug === areaSlug) ?? areas[0];
   const skillIndex = Math.max(
     0,
-    area.skills.findIndex((skill) => skill.id === skillId),
+    area.skills.findIndex((skill) => skill.slug === skillSlug),
   );
   const skill = area.skills[skillIndex];
 
   // Keep the selection in the URL so a specific skill can be shared.
-  const selectSkill = (id: string) => {
-    setSkillId(id);
-    window.history.replaceState(null, "", `?skill=${id}`);
+  const selectSkill = (slug: string) => {
+    setSkillSlug(slug);
+    window.history.replaceState(null, "", `?skill=${slug}`);
   };
 
-  const areaTabs = useRovingTabs(SKILL_AREAS.length, (index) => {
-    setAreaId(SKILL_AREAS[index].id);
-    selectSkill(SKILL_AREAS[index].skills[0].id);
+  const areaTabs = useRovingTabs(areas.length, (index) => {
+    setAreaSlug(areas[index].slug);
+    selectSkill(areas[index].skills[0].slug);
   });
   const skillTabs = useRovingTabs(area.skills.length, (index) =>
-    selectSkill(area.skills[index].id),
+    selectSkill(area.skills[index].slug),
   );
 
   return (
@@ -158,16 +176,16 @@ export const SkillExplorer = ({ projects, initialSkillId }: Props) => {
         aria-label="Skill areas"
         className="-mx-6 px-6 sm:mx-0 sm:px-0 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {SKILL_AREAS.map((item, index) => {
-          const selected = item.id === areaId;
+        {areas.map((item, index) => {
+          const selected = item.slug === area.slug;
           return (
             <button
-              key={item.id}
-              id={`area-tab-${item.id}`}
-              aria-controls={`area-panel-${item.id}`}
+              key={item.slug}
+              id={`area-tab-${item.slug}`}
+              aria-controls={`area-panel-${item.slug}`}
               onClick={() => {
-                setAreaId(item.id);
-                selectSkill(item.skills[0].id);
+                setAreaSlug(item.slug);
+                selectSkill(item.skills[0].slug);
               }}
               {...areaTabs.getTabProps(index, selected)}
               className={classNames(
@@ -178,7 +196,7 @@ export const SkillExplorer = ({ projects, initialSkillId }: Props) => {
               )}
             >
               {item.label}
-              {item.primary && (
+              {item.isPrimary && (
                 <span
                   className={classNames(
                     selected
@@ -198,8 +216,8 @@ export const SkillExplorer = ({ projects, initialSkillId }: Props) => {
       {/* Area panel */}
       <div
         role="tabpanel"
-        id={`area-panel-${area.id}`}
-        aria-labelledby={`area-tab-${area.id}`}
+        id={`area-panel-${area.slug}`}
+        aria-labelledby={`area-tab-${area.slug}`}
         className="mt-6 rounded-2xl border border-border bg-surface"
       >
         <p className="px-6 pt-6 sm:px-8 text-muted-foreground">
@@ -218,10 +236,10 @@ export const SkillExplorer = ({ projects, initialSkillId }: Props) => {
               const selected = index === skillIndex;
               return (
                 <button
-                  key={item.id}
-                  id={`skill-tab-${item.id}`}
+                  key={item.slug}
+                  id={`skill-tab-${item.slug}`}
                   aria-controls="skill-panel"
-                  onClick={() => selectSkill(item.id)}
+                  onClick={() => selectSkill(item.slug)}
                   {...skillTabs.getTabProps(index, selected)}
                   className={classNames(
                     selected
@@ -239,11 +257,11 @@ export const SkillExplorer = ({ projects, initialSkillId }: Props) => {
           <div
             role="tabpanel"
             id="skill-panel"
-            aria-labelledby={`skill-tab-${skill.id}`}
+            aria-labelledby={`skill-tab-${skill.slug}`}
             tabIndex={0}
             className="border-t md:border-t-0 md:border-l border-border p-6 sm:p-8 md:min-h-[26rem]"
           >
-            <SkillDetail key={skill.id} skill={skill} projects={projects} />
+            <SkillDetail key={skill.slug} skill={skill} projects={projects} />
           </div>
         </div>
       </div>
@@ -253,12 +271,19 @@ export const SkillExplorer = ({ projects, initialSkillId }: Props) => {
 
 // Reads ?skill= from the URL. Rendered inside <Suspense> so the rest of the
 // page can still be statically rendered.
-export const SkillExplorerFromUrl = ({ projects }: { projects: Project[] }) => {
+export const SkillExplorerFromUrl = ({
+  areas,
+  projects,
+}: {
+  areas: SkillGroup[];
+  projects: ProjectResponse[];
+}) => {
   const searchParams = useSearchParams();
   return (
     <SkillExplorer
+      areas={areas}
       projects={projects}
-      initialSkillId={searchParams.get("skill")}
+      initialSkillSlug={searchParams.get("skill")}
     />
   );
 };

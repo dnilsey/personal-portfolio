@@ -53,7 +53,7 @@ const LandingPage = ({ profile }: { profile: ProfileResponse }) => {
                     profile?.portrait?.src ??
                     "/images/landing-page-portrait.webp"
                   }
-                  alt={profile?.portrait?.alt ?? "Profile Portrait"}
+                  alt={profile?.portrait?.alt ?? "Portrait of Nilsey Diaz"}
                   placeholder={
                     profile?.portrait?.blurDataURL ? "blur" : "empty"
                   }

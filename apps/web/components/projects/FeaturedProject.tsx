@@ -1,9 +1,9 @@
-import { Project } from "./data";
+import type { ProjectResponse } from "@portfolio/types";
 import { ProjectThumbnail } from "./ProjectThumbnail";
 import { TechTags } from "./TechTags";
 import { LiveLink } from "./LiveLink";
 
-export const FeaturedProject = ({ project }: { project: Project }) => (
+export const FeaturedProject = ({ project }: { project: ProjectResponse }) => (
   <article className="group grid grid-cols-1 md:grid-cols-[1.15fr_1fr] overflow-hidden rounded-2xl border border-border bg-surface transition-colors duration-200 hover:border-primary">
     <ProjectThumbnail
       project={project}

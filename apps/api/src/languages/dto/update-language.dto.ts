@@ -1,0 +1,7 @@
+import { PartialType } from '@nestjs/swagger';
+import type { UpdateLanguageRequest } from '@portfolio/types';
+import { CreateLanguageDto } from './create-language.dto';
+
+export class UpdateLanguageDto
+  extends PartialType(CreateLanguageDto, { skipNullProperties: false })
+  implements UpdateLanguageRequest {}

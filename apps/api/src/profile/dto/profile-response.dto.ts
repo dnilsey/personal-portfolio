@@ -30,9 +30,24 @@ export class ProfileResponseDto implements ProfileResponse {
   @ApiProperty()
   bio: string;
 
+  @ApiProperty()
+  aboutParagraphs: string[];
+
+  @ApiProperty({ example: 'name@example.com' })
+  email: string;
+
+  @ApiProperty({ example: 'Makati City, Metro Manila, Philippines' })
+  location: string;
+
+  @ApiProperty({ example: true })
+  openToWork: boolean;
+
   @ApiProperty({ type: ImageDto, nullable: true })
   portrait: ImageDto | null;
 
   @ApiProperty({ type: [SocialResponseDto] })
   socials: SocialResponseDto[];
+
+  @ApiProperty({ type: ImageDto, nullable: true })
+  aboutImage: ImageDto | null;
 }

@@ -1,16 +1,75 @@
-import type { ImageResponse, StatsResponse } from "@portfolio/types";
 import Image from "next/image";
 import Link from "next/link";
 import WithNavLayout from "../shared/layouts/WithNavLayout";
-import { STATS, FOCUS_AREAS, DETAILS } from "./data";
+import type {
+  EducationResponse,
+  FocusAreaResponse,
+  LanguageProficiency,
+  LanguageResponse,
+  ProfileResponse,
+  StatsResponse,
+} from "@portfolio/types";
+
+const PROFICIENCY_LABELS: Record<LanguageProficiency, string> = {
+  NATIVE: "Native",
+  FLUENT: "Fluent",
+  PROFESSIONAL: "Professional",
+  CONVERSATIONAL: "Conversational",
+};
 
 const About = ({
-  image,
+  profile,
+  focusAreas,
+  education,
+  languages,
   stats,
 }: {
-  image: ImageResponse;
+  profile: ProfileResponse;
+  focusAreas: FocusAreaResponse[];
+  education: EducationResponse[];
+  languages: LanguageResponse[];
   stats: StatsResponse;
 }) => {
+  // The first paragraph is the lead; the rest are shown in a muted color.
+  const [firstParagraph, ...otherParagraphs] = profile.aboutParagraphs ?? [];
+
+  // A detail with nothing to show is left out.
+  const details = [
+    ...education.map((item) => ({
+      key: `education-${item.id}`,
+      label: "Education",
+      value: item.degree,
+      note: item.school,
+    })),
+    {
+      key: "languages",
+      label: "Languages",
+      value: languages.map((language) => language.name).join(", "),
+      note: languages
+        .map((language) => PROFICIENCY_LABELS[language.proficiency])
+        .join(" · "),
+    },
+    {
+      key: "location",
+      label: "Based in",
+      value: profile.location,
+      note: "",
+    },
+  ].filter((detail) => detail.value);
+
+  // The number after ?? shows while the API has no data for that stat.
+  const statItems = [
+    {
+      label: "Years building software",
+      value: `${stats.yearsBuildingSoftware ?? 7}+`,
+    },
+    { label: "Leadership roles", value: stats.teamLeadRoles ?? 2 },
+    {
+      label: "Production apps shipped",
+      value: stats.productionAppsShipped ?? 0,
+    },
+  ];
+
   return (
     <WithNavLayout>
       <div className="w-full font-poppins text-foreground px-6 sm:px-12 pt-6 md:pt-24 pb-24">
@@ -18,17 +77,23 @@ const About = ({
         <section className="grid grid-cols-1 md:grid-cols-[1fr_1.4fr] gap-10 md:gap-16 items-center">
           <div className="flex justify-center">
             <div className="relative w-48 sm:w-60 md:w-72 lg:w-80 aspect-square">
-              {/* Offset accent ring, matching the landing page portrait */}
               <div className="absolute inset-0 translate-x-3 translate-y-3 md:translate-x-5 md:translate-y-5 rounded-full border-2 border-primary" />
               <div className="relative w-full h-full overflow-hidden rounded-full bg-surface border border-border shadow-lg">
                 <Image
-                  src={image.src}
-                  alt={image.alt}
-                  placeholder={image.blurDataURL ? "blur" : "empty"}
-                  blurDataURL={image.blurDataURL}
+                  src={
+                    profile?.aboutImage?.src ?? "/images/about-page-image.jpg"
+                  }
+                  alt={
+                    profile?.aboutImage?.alt ??
+                    "Illustration of a person meditating, surrounded by work icons"
+                  }
+                  placeholder={
+                    profile?.aboutImage?.blurDataURL ? "blur" : "empty"
+                  }
+                  blurDataURL={profile?.aboutImage?.blurDataURL}
                   fill
                   priority
-                  sizes="(max-width: 640px) 192px, (max-width: 768px) 240px, 320px"
+                  sizes="(min-width: 1024px) 480px, (min-width: 768px) 432px, (min-width: 640px) 360px, 288px"
                   className="object-cover"
                 />
               </div>
@@ -40,35 +105,28 @@ const About = ({
               About me
             </div>
             <h1 className="mt-3 font-zalando-sans-expanded font-bold tracking-wide text-3xl sm:text-4xl lg:text-5xl">
-              Software Engineer &amp; Team Lead
+              {profile.headline}
             </h1>
             <div className="mt-6 max-w-prose space-y-4 text-base sm:text-lg leading-relaxed text-foreground">
-              <p>
-                I&apos;ve spent 7+ years building web and mobile products, from
-                the interface people use to the APIs and cloud services behind
-                it. I currently lead a front-end team at GSS Lab, and before
-                that I was a Full Stack Team Lead at Klaudsol.
-              </p>
-              <p className="text-muted-foreground">
-                I care about shipping reliable software and helping the people
-                around me do their best work, whether that&apos;s mentoring a
-                developer, planning a sprint, or clarifying requirements
-                directly with a client.
-              </p>
+              {firstParagraph && <p>{firstParagraph}</p>}
+              {otherParagraphs.map((paragraph, index) => (
+                <p className="text-muted-foreground" key={index}>
+                  {paragraph}
+                </p>
+              ))}
             </div>
           </div>
         </section>
 
         {/* Stats */}
         <section className="mt-16 md:mt-24 grid grid-cols-3 divide-x divide-border rounded-2xl border border-border bg-surface">
-          {STATS.map((stat) => (
-            <div key={stat.label} className="px-3 py-6 sm:py-8 text-center">
+          {statItems.map(({ label, value }) => (
+            <div key={label} className="px-3 py-6 sm:py-8 text-center">
               <div className="font-zalando-sans-expanded font-bold text-primary text-3xl sm:text-4xl">
-                {stats[stat.key] ?? stat.fallback}
-                {stat.suffix}
+                {value}
               </div>
               <div className="mt-2 text-xs sm:text-sm text-muted-foreground">
-                {stat.label}
+                {label}
               </div>
             </div>
           ))}
@@ -80,9 +138,9 @@ const About = ({
             What I do
           </h2>
           <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-            {FOCUS_AREAS.map((area, index) => (
+            {focusAreas.map((area, index) => (
               <div
-                key={area.title}
+                key={area.id}
                 className="flex flex-col rounded-2xl border border-border bg-surface p-6 transition-colors duration-200 hover:border-primary"
               >
                 <div className="text-sm font-medium text-primary">
@@ -93,12 +151,12 @@ const About = ({
                   {area.description}
                 </p>
                 <ul className="mt-6 flex flex-wrap gap-2">
-                  {area.tools.map((tool) => (
+                  {area.skills.map((skill) => (
                     <li
-                      key={tool}
+                      key={skill.slug}
                       className="rounded-full bg-surface-muted px-3 py-1 text-xs sm:text-sm text-foreground"
                     >
-                      {tool}
+                      {skill.name}
                     </li>
                   ))}
                 </ul>
@@ -110,16 +168,20 @@ const About = ({
         {/* Details */}
         <section className="mt-16 md:mt-24">
           <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            {DETAILS.map((detail) => (
+            {details.map((detail) => (
               <div
-                key={detail.label}
+                key={detail.key}
                 className="border-l-4 border-primary pl-4"
               >
                 <dt className="text-sm uppercase tracking-widest text-muted-foreground">
                   {detail.label}
                 </dt>
                 <dd className="mt-1 text-lg font-semibold">{detail.value}</dd>
-                <dd className="text-sm text-muted-foreground">{detail.note}</dd>
+                {detail.note && (
+                  <dd className="text-sm text-muted-foreground">
+                    {detail.note}
+                  </dd>
+                )}
               </div>
             ))}
           </dl>

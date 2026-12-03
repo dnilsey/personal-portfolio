@@ -8,7 +8,8 @@ export type DemoMeta = {
   file: string;
 };
 
-const REPO_URL = "https://github.com/dnilsey/personal-portfolio/blob/main";
+const REPO_URL =
+  "https://github.com/dnilsey/personal-portfolio/blob/main/apps/web";
 
 export const sourceUrl = (file: string) => `${REPO_URL}/${file}`;
 

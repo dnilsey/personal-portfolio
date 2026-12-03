@@ -1,7 +1,7 @@
 import ExternalLink from "../shared/svgs/ExternalLink";
-import { Project } from "./data";
+import type { ProjectResponse } from "@portfolio/types";
 
-export const LiveLink = ({ project }: { project: Project }) =>
+export const LiveLink = ({ project }: { project: ProjectResponse }) =>
   project.liveUrl ? (
     <a
       href={project.liveUrl}

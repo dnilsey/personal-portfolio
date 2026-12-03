@@ -1,30 +1,37 @@
 "use client";
 
 import { classNames } from "@/lib/classnames";
-import { useEffect, useId, useRef, useState } from "react";
-import { SKILL_AREAS } from "../data";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import type { SkillGroup } from "../groupSkills";
 
 // --- Fake API ----------------------------------------------------------------
 
 type SearchResult = { id: string; name: string; area: string; summary: string };
 type IndexedSkill = SearchResult & { text: string };
 
-const INDEX: IndexedSkill[] = SKILL_AREAS.flatMap((area) =>
-  area.skills.map((skill) => ({
-    id: skill.id,
-    name: skill.name,
-    area: area.label,
-    summary: skill.summary,
-    text: [skill.name, skill.summary, ...skill.highlights].join(" ").toLowerCase(),
-  })),
-);
+const buildIndex = (areas: SkillGroup[]): IndexedSkill[] =>
+  areas.flatMap((area) =>
+    area.skills.map((skill) => ({
+      id: skill.slug,
+      name: skill.name,
+      area: area.label,
+      summary: skill.summary,
+      text: [skill.name, skill.summary, ...skill.highlights]
+        .join(" ")
+        .toLowerCase(),
+    })),
+  );
 
 class RequestError extends Error {}
 
-// Behaves like fetch(): honours an AbortSignal and can fail.
 const searchSkills = (
+  index: IndexedSkill[],
   query: string,
-  { signal, latency, failRate }: { signal: AbortSignal; latency: number; failRate: number },
+  {
+    signal,
+    latency,
+    failRate,
+  }: { signal: AbortSignal; latency: number; failRate: number },
 ) =>
   new Promise<SearchResult[]>((resolve, reject) => {
     const timer = setTimeout(() => {
@@ -34,9 +41,9 @@ const searchSkills = (
       }
       const needle = query.toLowerCase();
       resolve(
-        INDEX.filter((item) => item.text.includes(needle)).map(
-          ({ id, name, area, summary }) => ({ id, name, area, summary }),
-        ),
+        index
+          .filter((item) => item.text.includes(needle))
+          .map(({ id, name, area, summary }) => ({ id, name, area, summary })),
       );
     }, latency);
     signal.addEventListener("abort", () => {
@@ -85,14 +92,17 @@ const Highlight = ({ text, query }: { text: string; query: string }) => {
   return (
     <>
       {text.slice(0, start)}
-      <mark className="rounded bg-primary/20 text-inherit">{text.slice(start, end)}</mark>
+      <mark className="rounded bg-primary/20 text-inherit">
+        {text.slice(start, end)}
+      </mark>
       {text.slice(end)}
     </>
   );
 };
 
-const AsyncSearchDemo = () => {
+const AsyncSearchDemo = ({ areas }: { areas: SkillGroup[] }) => {
   const inputId = useId();
+  const index = useMemo(() => buildIndex(areas), [areas]);
   const [query, setQuery] = useState("");
   const [attempt, setAttempt] = useState(0);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
@@ -125,10 +135,16 @@ const AsyncSearchDemo = () => {
         ].slice(0, 6),
       );
 
-    searchSkills(trimmed, { signal: controller.signal, ...settings.current })
+    searchSkills(index, trimmed, {
+      signal: controller.signal,
+      ...settings.current,
+    })
       .then((results) => {
         setOutcome({ key: requestKey, kind: "ok", results });
-        addLog("ok", `${results.length} result${results.length === 1 ? "" : "s"}`);
+        addLog(
+          "ok",
+          `${results.length} result${results.length === 1 ? "" : "s"}`,
+        );
       })
       .catch((error: Error) => {
         if (error.name === "AbortError") {
@@ -141,7 +157,7 @@ const AsyncSearchDemo = () => {
 
     // A newer query (or unmount) cancels this request so stale results never land.
     return () => controller.abort();
-  }, [trimmed, requestKey]);
+  }, [index, trimmed, requestKey]);
 
   // Derived UI state: no separate "loading" flag to keep in sync.
   const typing = query.trim() !== trimmed;
@@ -159,7 +175,10 @@ const AsyncSearchDemo = () => {
     <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-8">
       {/* Search */}
       <div>
-        <label htmlFor={inputId} className="text-sm uppercase tracking-widest text-muted-foreground">
+        <label
+          htmlFor={inputId}
+          className="text-sm uppercase tracking-widest text-muted-foreground"
+        >
           Search my skills
         </label>
         <input
@@ -190,7 +209,10 @@ const AsyncSearchDemo = () => {
           {loading && (
             <ul aria-hidden="true" className="space-y-3">
               {[0, 1, 2].map((item) => (
-                <li key={item} className="rounded-xl border border-border p-4 motion-safe:animate-pulse">
+                <li
+                  key={item}
+                  className="rounded-xl border border-border p-4 motion-safe:animate-pulse"
+                >
                   <div className="h-4 w-1/3 rounded bg-surface-muted" />
                   <div className="mt-3 h-3 w-5/6 rounded bg-surface-muted" />
                 </li>
@@ -224,14 +246,21 @@ const AsyncSearchDemo = () => {
           {current?.kind === "ok" && current.results.length > 0 && (
             <ul className="space-y-3">
               {current.results.map((result) => (
-                <li key={result.id} className="rounded-xl border border-border p-4">
+                <li
+                  key={result.id}
+                  className="rounded-xl border border-border p-4"
+                >
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <span className="font-medium">
                       <Highlight text={result.name} query={trimmed} />
                     </span>
-                    <span className="text-xs text-muted-foreground">{result.area}</span>
+                    <span className="text-xs text-muted-foreground">
+                      {result.area}
+                    </span>
                   </div>
-                  <p className="mt-1 text-sm text-muted-foreground">{result.summary}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {result.summary}
+                  </p>
                 </li>
               ))}
             </ul>
@@ -299,15 +328,22 @@ const AsyncSearchDemo = () => {
         ) : (
           <ol className="mt-3 divide-y divide-border font-mono text-xs">
             {log.map((entry) => (
-              <li key={entry.id} className="flex items-center justify-between gap-3 py-2">
+              <li
+                key={entry.id}
+                className="flex items-center justify-between gap-3 py-2"
+              >
                 <span className="truncate">GET ?q={entry.query}</span>
                 <span className="flex shrink-0 items-center gap-2">
-                  <span className="text-muted-foreground tabular-nums">{entry.ms} ms</span>
+                  <span className="text-muted-foreground tabular-nums">
+                    {entry.ms} ms
+                  </span>
                   <span
                     className={classNames(
-                      entry.status === "ok" && "bg-primary text-primary-foreground",
+                      entry.status === "ok" &&
+                        "bg-primary text-primary-foreground",
                       entry.status === "error" && "border border-foreground",
-                      entry.status === "cancelled" && "bg-surface-muted text-muted-foreground line-through",
+                      entry.status === "cancelled" &&
+                        "bg-surface-muted text-muted-foreground line-through",
                       "rounded-full px-2 py-0.5",
                     )}
                   >

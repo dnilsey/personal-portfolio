@@ -8,9 +8,13 @@ export interface ProfileResponse {
   bio: string;
   portrait: ImageResponse | null;
   socials: SocialResponse[];
+  aboutImage: ImageResponse | null;
+  aboutParagraphs: string[];
+  email: string;
+  location: string;
+  openToWork: boolean;
 }
 
-// PATCH /profile
 export interface UpdateProfileRequest {
   name?: string;
   greeting?: string;

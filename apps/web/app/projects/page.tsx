@@ -1,14 +1,14 @@
 import Projects from "@/components/projects";
-import { PLACEHOLDER_PROJECTS } from "@/components/projects/data";
+import { getProjects } from "@/service/projects";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Nilsey Diaz | Projects Page",
+  title: "Projects | Nilsey Diaz",
   description:
-    "Projects page showcasing projects, skills, and experience in React and Next.js.",
+    "Web and mobile products Nilsey Diaz has built, from reservation platforms and marketplaces to online stores and event sites.",
 };
 
-export default function Page() {
-  // TODO: replace with entries fetched from the API.
-  return <Projects items={PLACEHOLDER_PROJECTS} />;
+export default async function Page() {
+  const projects = await getProjects();
+  return <Projects items={projects} />;
 }

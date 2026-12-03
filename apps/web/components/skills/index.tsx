@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { Project } from "../projects/data";
+import type { ProjectResponse } from "@portfolio/types";
 import WithNavLayout from "../shared/layouts/WithNavLayout";
 import LiveDemos from "./demos";
+import type { SkillGroup } from "./groupSkills";
 import { SkillExplorer, SkillExplorerFromUrl } from "./SkillExplorer";
 
 const PRINCIPLES = [
@@ -47,7 +48,7 @@ const BUILT_WITH = [
   {
     title: "Server-first rendering",
     description:
-      "The page is a server component. Only the interactive explorer ships JavaScript, and it's wrapped in Suspense so the rest renders statically.",
+      "The page is a server component. Only the interactive parts ship JavaScript, and the explorer is wrapped in Suspense so the rest renders statically.",
     tryIt: "View the page source: the content is already in the HTML.",
     file: "components/skills/index.tsx",
   },
@@ -68,9 +69,9 @@ const BUILT_WITH = [
   {
     title: "Typed, connected data",
     description:
-      "Skills and projects are typed data. The \"Used in\" list is derived from the projects page, so the two never drift apart.",
+      "Skills and projects come from the API with types shared by both apps. The \"Used in\" list is derived from the projects, so the two never drift apart.",
     tryIt: "Open React and check the projects listed under Used in.",
-    file: "components/skills/data.ts",
+    file: "components/skills/groupSkills.ts",
   },
   {
     title: "Responsive by default",
@@ -81,7 +82,13 @@ const BUILT_WITH = [
   },
 ];
 
-const Skills = ({ projects }: { projects: Project[] }) => {
+const Skills = ({
+  areas,
+  projects,
+}: {
+  areas: SkillGroup[];
+  projects: ProjectResponse[];
+}) => {
   return (
     <WithNavLayout>
       <div className="w-full font-poppins text-foreground px-6 sm:px-12 pt-6 md:pt-24 pb-24">
@@ -93,25 +100,29 @@ const Skills = ({ projects }: { projects: Project[] }) => {
             What I bring to a team
           </h1>
           <p className="mt-4 max-w-prose text-base sm:text-lg leading-relaxed text-muted-foreground">
-            A front-end developer at heart, with the full-stack range and
-            leadership experience of a senior engineer. Pick a skill to see what
-            I do with it and where I&apos;ve used it.
+            A software engineer and team lead with a front-end focus and
+            full-stack range. Pick a skill to see what I do with it and where
+            I&apos;ve used it.
           </p>
         </header>
 
         {/* Skill explorer */}
-        <section aria-label="Skill explorer" className="mt-10">
-          <Suspense fallback={<SkillExplorer projects={projects} />}>
-            <SkillExplorerFromUrl projects={projects} />
-          </Suspense>
-        </section>
+        {areas.length > 0 && (
+          <section aria-label="Skill explorer" className="mt-10">
+            <Suspense
+              fallback={<SkillExplorer areas={areas} projects={projects} />}
+            >
+              <SkillExplorerFromUrl areas={areas} projects={projects} />
+            </Suspense>
+          </section>
+        )}
 
-        <LiveDemos />
+        <LiveDemos areas={areas} />
 
         {/* How I work */}
         <section className="mt-16 md:mt-24">
           <h2 className="font-zalando-sans-expanded font-bold text-2xl sm:text-3xl">
-            How I work as a senior engineer
+            How I work
           </h2>
           <ol className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
             {PRINCIPLES.map((principle, index) => (

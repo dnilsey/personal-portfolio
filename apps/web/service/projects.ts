@@ -1,0 +1,120 @@
+import type { ProjectResponse } from "@portfolio/types";
+import { apiFetch } from "@/lib/interceptor";
+
+export async function getProjects(): Promise<ProjectResponse[]> {
+  try {
+    return await apiFetch<ProjectResponse[]>("/projects", {
+      next: { revalidate: 60, tags: ["projects"] },
+    });
+  } catch (error) {
+    console.error("[getProjects] API failed, using fallback:", error);
+    return FALLBACK_PROJECTS;
+  }
+}
+
+export const FALLBACK_PROJECTS: ProjectResponse[] = [
+  {
+    id: 1,
+    slug: "space-reserve",
+    title: "Space Reserve",
+    summary: "A map-based web and mobile app for finding and booking rental spaces across Japan. I also worked on the front end of its admin portal.",
+    categories: ["WEB", "MOBILE"],
+    year: 2026,
+    role: "Front-end team lead",
+    tech: ["Next.js", "React", "React Native", "TypeScript", "Tailwind CSS", "Zustand", "Supabase Auth", "Jest", "Google Cloud"],
+    liveUrl: "https://www.space-reserve.jp",
+    featured: true,
+    image: null,
+  },
+  {
+    id: 3,
+    slug: "bispass-portal",
+    title: "BisPass Portal",
+    summary: "A booking platform for karaoke rooms and facilities. I also worked on the front end of its admin portal.",
+    categories: ["WEB"],
+    year: 2025,
+    role: "Front-end team lead",
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Zustand", "React Testing", "Jest", "Vercel", "Google Cloud"],
+    liveUrl: "https://bispassportal.com/bis/login",
+    featured: false,
+    image: null,
+  },
+  {
+    id: 4,
+    slug: "psj-mahjong-reservation",
+    title: "PSJ Mahjong Reservation",
+    summary: "A member reservation site for PSJ Mahjong. I also worked on the front end of its admin portal.",
+    categories: ["WEB"],
+    year: 2025,
+    role: "Front-end team lead",
+    tech: ["Next.js", "React", "TypeScript", "Zustand", "Material UI", "React Testing", "Jest", "Tailwind CSS", "Vercel", "Google Cloud"],
+    liveUrl: "https://resv.psj-mahjong.com/login",
+    featured: false,
+    image: null,
+  },
+  {
+    id: 2,
+    slug: "entame-choice",
+    title: "Entame Choice",
+    summary: "A Japanese platform for finding artists and entertainment jobs. I also worked on the front end of its admin portal.",
+    categories: ["WEB"],
+    year: 2024,
+    role: "Front-end team lead",
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Material UI", "React Testing", "Jest", "Firebase", "Vercel", "Google Cloud"],
+    liveUrl: "https://www.entame-choice.com",
+    featured: false,
+    image: null,
+  },
+  {
+    id: 5,
+    slug: "thirst",
+    title: "Thirst",
+    summary: "An online marketplace in the Philippines for comparing and ordering drinks from multiple stores. I also built its admin portal as a full stack developer.",
+    categories: ["WEB", "FULL_STACK"],
+    year: 2022,
+    role: "Sole full stack developer",
+    tech: ["Next.js", "React", "TypeScript", "Node.js", "NestJS", "AWS", "S3", "Lambda", "CloudWatch", "Amazon RDS", "Amplify", "Redux"],
+    liveUrl: "https://www.thirst.com.ph",
+    featured: false,
+    image: null,
+  },
+  {
+    id: 7,
+    slug: "saas-challenge",
+    title: "SaaS Challenge",
+    summary: "A single-page blog website.",
+    categories: ["WEB"],
+    year: 2022,
+    role: "Front-end developer",
+    tech: ["Next.js", "React", "TypeScript", "Chakra UI", "CMS"],
+    liveUrl: "https://saaschallenge.ph",
+    featured: false,
+    image: null,
+  },
+  {
+    id: 8,
+    slug: "saascon",
+    title: "SaaSCon",
+    summary: "The website for SaaSCon PH, a SaaS and AI conference in the Philippines.",
+    categories: ["WEB"],
+    year: 2022,
+    role: "Front-end developer",
+    tech: ["Next.js", "React", "TypeScript", "Chakra UI", "CMS"],
+    liveUrl: "https://saascon.ph",
+    featured: false,
+    image: null,
+  },
+  {
+    id: 6,
+    slug: "suki-grocer",
+    title: "Suki Grocer",
+    summary: "An online grocery store delivering within Metro Manila.",
+    categories: ["WEB"],
+    year: 2021,
+    role: "Front-end developer",
+    tech: ["React", "TypeScript", "Chakra UI", "Redux"],
+    liveUrl: "https://sukigrocer.com",
+    featured: false,
+    image: null,
+  },
+];

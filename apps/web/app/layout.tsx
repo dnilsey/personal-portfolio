@@ -15,9 +15,9 @@ const zalandoSansExpanded = Zalando_Sans_Expanded({
 });
 
 export const metadata: Metadata = {
-  title: "Nilsey Diaz | Frontend Engineer Portfolio",
+  title: "Nilsey Diaz | Software Engineer & Team Lead",
   description:
-    "Portfolio of Nilsey Diaz, a Front-End Team Lead building web and mobile apps with Next.js, React, TypeScript, and React Native.",
+    "Portfolio of Nilsey Diaz, a Software Engineer and Team Lead building web and mobile products with Next.js, React, React Native, Node.js, and AWS.",
 };
 
 export default function RootLayout({

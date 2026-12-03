@@ -33,6 +33,13 @@ enum SocialPlatform {
   LINKEDIN
 }
 
+enum LanguageProficiency {
+  NATIVE
+  FLUENT
+  PROFESSIONAL
+  CONVERSATIONAL
+}
+
 // ---------- Profile ----------
 // A single row (always id 1) with everything "about me".
 
@@ -53,21 +60,49 @@ model Profile {
   aboutImageId Int?
   aboutImage   Image? @relation("ProfileAboutImage", fields: [aboutImageId], references: [id], onDelete: SetNull)
 
-  socials SocialLink[]
-
   @@map("profile")
 }
 
 model SocialLink {
   id        Int            @id @default(autoincrement())
-  profileId Int            @default(1)
-  profile   Profile        @relation(fields: [profileId], references: [id], onDelete: Cascade)
-  platform  SocialPlatform
+  platform  SocialPlatform @unique
   url       String
   sortOrder Int            @default(0)
 
-  @@unique([profileId, platform])
   @@map("social_links")
+}
+
+// ---------- About page ----------
+
+// "What I do": an area of work. Each skill can be on one of them.
+model FocusArea {
+  id          Int     @id @default(autoincrement())
+  title       String // "Build"
+  description String
+  sortOrder   Int     @default(0)
+  skills      Skill[]
+
+  @@map("focus_areas")
+}
+
+model Education {
+  id        Int    @id @default(autoincrement())
+  degree    String // "BS Computer Science"
+  school    String // "De La Salle University – Dasmariñas"
+  startYear Int?
+  endYear   Int?
+  sortOrder Int    @default(0)
+
+  @@map("education")
+}
+
+model Language {
+  id          Int                 @id @default(autoincrement())
+  name        String              @unique // "English"
+  proficiency LanguageProficiency
+  sortOrder   Int                 @default(0)
+
+  @@map("languages")
 }
 
 // ---------- Images ----------
@@ -93,20 +128,20 @@ model Image {
 // ---------- Projects ----------
 
 model Project {
-  id        Int             @id @default(autoincrement())
-  slug      String          @unique
-  title     String
-  summary   String
-  category  ProjectCategory
-  year      Int
-  role      String
-  tech      String[]
-  liveUrl   String?
-  featured  Boolean         @default(false)
-  published Boolean         @default(true)
-  sortOrder Int             @default(0)
-  createdAt DateTime        @default(now())
-  updatedAt DateTime        @updatedAt
+  id         Int               @id @default(autoincrement())
+  slug       String            @unique
+  title      String
+  summary    String
+  categories ProjectCategory[]
+  year       Int
+  role       String
+  tech       String[]
+  liveUrl    String?
+  featured   Boolean           @default(false)
+  published  Boolean           @default(true)
+  sortOrder  Int               @default(0)
+  createdAt  DateTime          @default(now())
+  updatedAt  DateTime          @updatedAt
 
   imageId Int?
   image   Image? @relation(fields: [imageId], references: [id], onDelete: SetNull)
@@ -118,14 +153,15 @@ model Project {
 // ---------- Experience ----------
 
 model Experience {
-  id          Int       @id @default(autoincrement())
-  title       String
-  company     String?
-  description String
-  startDate   DateTime
-  endDate     DateTime? // null = current role ("Present")
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
+  id           Int       @id @default(autoincrement())
+  title        String
+  company      String?
+  description  String
+  startDate    DateTime  @db.Date
+  endDate      DateTime? @db.Date // null = current role ("Present")
+  isLeadership Boolean   @default(false) // counted by the "Team lead roles" stat
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
 
   @@map("experiences")
 }
@@ -159,6 +195,12 @@ model Skill {
   areaId Int
   area   SkillArea @relation(fields: [areaId], references: [id], onDelete: Cascade)
 
+  // The "What I do" card this skill is on; null = not on a card.
+  focusAreaId    Int?
+  focusArea      FocusArea? @relation(fields: [focusAreaId], references: [id], onDelete: SetNull)
+  focusSortOrder Int        @default(0) // chip order on the card
+
   @@index([areaId])
+  @@index([focusAreaId])
   @@map("skills")
 }

@@ -16,7 +16,7 @@ export class StatsResponseDto implements StatsResponse {
     nullable: true,
     example: 2,
     description:
-      'Experiences whose title contains "lead". Null when there are no experiences.',
+      'Experiences marked as leadership roles (isLeadership). Null when there are no experiences.',
   })
   teamLeadRoles: number | null;
 

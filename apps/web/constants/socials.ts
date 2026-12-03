@@ -11,18 +11,3 @@ export const SOCIAL_PLATFORMS: Record<
   GITHUB: { name: "GitHub", Icon: GitHub },
   LINKEDIN: { name: "LinkedIn", Icon: LinkedIn },
 };
-
-// TODO: the contact page still uses these; switch it to the profile's socials.
-
-export const SOCIAL_LINKS = [
-  {
-    name: "GitHub",
-    href: "https://github.com/dnilsey",
-    Icon: GitHub,
-  },
-  {
-    name: "LinkedIn",
-    href: "https://www.linkedin.com/in/nilsey-diaz-359041165",
-    Icon: LinkedIn,
-  },
-];
